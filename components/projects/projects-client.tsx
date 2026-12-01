@@ -7,7 +7,16 @@ import { PageHeader } from "@/components/layout/page-header";
 import { ProjectCard } from "@/components/projects/project-card";
 import { projects } from "@/data/projects";
 
-const filters = ["All", "Full Stack", "Frontend", "Backend", "ServiceNow", "Laravel", "React", "Next.js"] as const;
+const filters = [
+  "All",
+  "Full-Stack",
+  "AI & ML",
+  "Computer Vision",
+  "NLP",
+  "Next.js",
+  "Laravel",
+  "Python",
+] as const;
 
 export function ProjectsClient() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
@@ -25,8 +34,8 @@ export function ProjectsClient() {
       <PageHeader
         eyebrow="// projects"
         title="Featured"
-        highlight="Work"
-        description="Ten projects, each with its own case study — filter by stack, hover for the 3D tilt, and open a project to see the full story."
+        highlight="Projects"
+        description="Full-Stack web applications, Machine Learning, Computer Vision, NLP, and Time-Series Forecasting projects — filter by domain or technology."
       />
 
       <section className="py-16">
@@ -34,18 +43,19 @@ export function ProjectsClient() {
           <div className="mb-10 flex flex-wrap items-center gap-2">
             {filters.map((f) => (
               <button
+                type="button"
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`relative rounded-lg border px-4 py-2 text-sm font-medium transition-all ${
+                className={`relative rounded-xl border px-4 py-2 text-sm font-medium transition-all ${
                   filter === f
-                    ? "border-primary-500/50 text-primary-400"
+                    ? "border-violet-500/50 text-violet-400"
                     : "border-line text-mist-400 hover:border-line-strong hover:text-mist-100"
                 }`}
               >
                 {filter === f && (
                   <motion.span
                     layoutId="project-filter"
-                    className="absolute inset-0 rounded-lg bg-primary-500/10"
+                    className="absolute inset-0 rounded-xl bg-violet-500/10"
                     transition={{ type: "spring", stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -68,7 +78,7 @@ export function ProjectsClient() {
                   initial={{ opacity: 0, scale: 0.94 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.35, delay: i * 0.05 }}
+                  transition={{ duration: 0.35, delay: i * 0.04 }}
                 >
                   <ProjectCard project={p} index={i} />
                 </motion.div>

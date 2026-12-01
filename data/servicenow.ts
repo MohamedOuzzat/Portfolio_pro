@@ -1,35 +1,77 @@
 export type ServiceNowCapability = {
   name: string;
   desc: string;
-  icon: "cert" | "itsm" | "cmdb" | "csdm" | "discovery" | "flow" | "script" | "rules" | "client" | "catalog" | "rest" | "hub";
+  icon:
+    | "cert"
+    | "itsm"
+    | "cmdb"
+    | "csdm"
+    | "flow"
+    | "rules"
+    | "catalog"
+    | "incident"
+    | "change";
 };
 
 export const snCapabilities: ServiceNowCapability[] = [
-  { name: "CSA Certification", desc: "Certified System Administrator with production platform experience.", icon: "cert" },
-  { name: "ITSM", desc: "Incident, change, problem, request — configured end to end.", icon: "itsm" },
-  { name: "CMDB", desc: "Configuration items modeled with relationships and ownership.", icon: "cmdb" },
-  { name: "CSDM", desc: "Common Service Data Model aligned data across the enterprise.", icon: "csdm" },
-  { name: "Discovery", desc: "Automated infrastructure discovery feeding the CMDB.", icon: "discovery" },
-  { name: "Flow Designer", desc: "No-code / low-code workflow and process automation.", icon: "flow" },
-  { name: "Script Includes", desc: "Reusable server-side classes for shared business logic.", icon: "script" },
-  { name: "Business Rules", desc: "Server-side automation, validation and data integrity.", icon: "rules" },
-  { name: "Client Scripts", desc: "Client-side logic for forms, validation and UX.", icon: "client" },
-  { name: "Catalog Items", desc: "Self-service request catalog with variables and flows.", icon: "catalog" },
-  { name: "REST APIs", desc: "Secured REST integrations with external systems.", icon: "rest" },
-  { name: "IntegrationHub", desc: "Spoke-based connectors and orchestration.", icon: "hub" },
+  {
+    name: "CSA Certification (2026)",
+    desc: "ServiceNow Certified System Administrator — platform administration and core configuration.",
+    icon: "cert",
+  },
+  {
+    name: "ITSM Fundamentals",
+    desc: "End-to-end IT Service Management processes aligned with enterprise best practices.",
+    icon: "itsm",
+  },
+  {
+    name: "Incident Management",
+    desc: "Structured incident intake, prioritization, routing, and resolution workflows.",
+    icon: "incident",
+  },
+  {
+    name: "Problem Management",
+    desc: "Root-cause investigation workflows to prevent recurring service disruptions.",
+    icon: "rules",
+  },
+  {
+    name: "Change Management",
+    desc: "Controlled change lifecycle processes protecting service stability.",
+    icon: "change",
+  },
+  {
+    name: "CMDB Fundamentals",
+    desc: "Configuration items modeled with ownership and dependency relationships.",
+    icon: "cmdb",
+  },
+  {
+    name: "CSDM Alignment",
+    desc: "Common Service Data Model concepts linking technical CIs to business services.",
+    icon: "csdm",
+  },
+  {
+    name: "Platform Administration",
+    desc: "Tables, forms, users, groups, roles, and core ServiceNow configuration.",
+    icon: "catalog",
+  },
+  {
+    name: "Service Workflows",
+    desc: "Enterprise service management workflows practiced during UX4MATION ITSM training.",
+    icon: "flow",
+  },
 ];
 
 export const snStats = [
-  { value: 1, suffix: "", label: "CSA Certification" },
-  { value: 12, suffix: "+", label: "Capabilities" },
-  { value: 5, suffix: "+", label: "Workflows shipped" },
-  { value: 99.9, suffix: "%", label: "Enterprise uptime" },
+  { value: 1, suffix: "", label: "CSA Certified (2026)" },
+  { value: 9, suffix: "", label: "Core Focus Areas" },
+  { value: 2, suffix: " wks", label: "UX4MATION Bootcamp" },
+  { value: 3, suffix: "", label: "ITSM Core Processes" },
 ];
 
 export const flowSteps = [
-  { step: "Trigger", desc: "Incident created or catalog request submitted." },
-  { step: "Route", desc: "Assignment group resolved from category + CI." },
-  { step: "Automate", desc: "Flow Designer updates state, notifies, creates tasks." },
-  { step: "Escalate", desc: "SLA breach or P1 raises on-call escalation." },
-  { step: "Resolve", desc: "Knowledge captured, ticket closed, metric logged." },
+  { step: "Intake", desc: "Incident or service request logged with category & priority." },
+  { step: "Classify", desc: "Impact, urgency, and affected CMDB CI identified." },
+  { step: "Route", desc: "Assigned to the appropriate support group and owner." },
+  { step: "Govern", desc: "Problem or Change Management linked when root cause requires action." },
+  { step: "Resolve", desc: "Service restored, documented, and closed cleanly." },
 ];

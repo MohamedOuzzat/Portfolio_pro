@@ -15,7 +15,7 @@ export function SkillsPreview() {
           eyebrow="// skills"
           title="Technical"
           highlight="Arsenal"
-          description="Eight categories of skills sharpened through real projects — from pixel-perfect frontends to enterprise ITSM automation."
+          description="Seven focused skill domains covering Full-Stack Web Development, Data Science, Artificial Intelligence, and ServiceNow."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((cat) => {
@@ -41,9 +41,9 @@ export function SkillsPreview() {
                 ))}
               </div>
               <div className="mt-5 flex items-end justify-between border-t border-line pt-4">
-                <span className="text-[11px] uppercase tracking-wider text-mist-500">Top skill</span>
+                <span className="text-[11px] uppercase tracking-wider text-mist-500">Skills</span>
                 <span className="font-display text-xl font-bold text-gradient">
-                  <Counter target={cat.skills[0].pct} suffix="%" />
+                  <Counter target={cat.skills.length} />
                 </span>
               </div>
             </GlowCard>

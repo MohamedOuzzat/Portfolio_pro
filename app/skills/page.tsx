@@ -8,14 +8,14 @@ import { buildMetadata, skillsJsonLd } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Skills — Mohamed Ouzzat",
   description:
-    "Frontend, backend, databases, ServiceNow, cloud, DevOps and tools — the full technical arsenal of Mohamed Ouzzat: React, Next.js, TypeScript, Laravel, PHP, MySQL and more.",
+    "Frontend, Backend, Databases, Programming & Data Science, Artificial Intelligence, Enterprise Platforms (ServiceNow), and Cloud & Tools — the technical skills of Mohamed Ouzzat.",
   path: "/skills",
   keywords: [
     "Mohamed Ouzzat skills",
-    "React developer skills",
-    "Laravel developer skills",
-    "Next.js developer",
-    "TypeScript developer Morocco",
+    "Next.js React TypeScript",
+    "Laravel PHP MySQL",
+    "Python Machine Learning Deep Learning",
+    "ServiceNow ITSM CMDB",
   ],
 });
 
@@ -27,7 +27,7 @@ export default function SkillsPage() {
         eyebrow="// skills"
         title="Technical"
         highlight="Arsenal"
-        description="Eight categories, sharpened through real projects. Hover a card to see the glow — every bar animates as it comes into view."
+        description="Seven focused categories backed by Full-Stack projects, AI/ML workflows, and ServiceNow ITSM training."
       />
       <section className="py-20">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-2 md:px-8">

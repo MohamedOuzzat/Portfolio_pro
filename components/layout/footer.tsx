@@ -52,8 +52,7 @@ export function Footer() {
               <span className="text-gradient transition-all group-hover:brightness-125">.</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mist-400">
-              Mohamed Ouzzat — Full Stack Developer, AI Engineer &amp; ServiceNow Specialist.{" "}
-              {site.tagline}
+              {site.name} — {site.role}. {site.tagline}
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-overlay px-3 py-1 font-mono text-[11px] text-mist-400">
               <MapPin className="size-3 text-cyan-400" />

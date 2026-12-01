@@ -3,8 +3,9 @@ export type Certification = {
   title: string;
   issuer: string;
   year: string;
+  status: "Passed" | "Completed";
   description: string;
-  verificationUrl: string;
+  verificationUrl?: string | null;
   image: string;
   skill: string;
 };
@@ -12,30 +13,20 @@ export type Certification = {
 export const certifications: Certification[] = [
   {
     id: "csa",
-    title: "ServiceNow Certified System Administrator",
+    title: "ServiceNow Certified System Administrator (CSA)",
     issuer: "ServiceNow",
-    year: "2024",
+    year: "2026",
+    status: "Passed",
     description:
-      "Validated hands-on expertise configuring and administering the ServiceNow platform: user administration, tables and forms, workflows, business rules, client scripts, security rules, and the Service Catalog.",
-    verificationUrl: "https://nowlearning.servicenow.com/lxp/en/pages/experience",
+      "Successfully obtained the ServiceNow Certified System Administrator certification, demonstrating knowledge of ServiceNow platform administration and core configuration.",
+    verificationUrl: null,
     image: "/images/csa-cert.jpg",
-    skill: "ITSM & Platform Administration",
-  },
-  {
-    id: "web-development",
-    title: "Full Stack Web Development",
-    issuer: "YouCode × Simplon",
-    year: "2023",
-    description:
-      "Intensive bootcamp credential covering modern full-stack development — HTML/CSS/JS, PHP, Laravel, databases, and version control with real-world project delivery.",
-    verificationUrl: "https://youcode.ma",
-    image: "/images/profile.jpg",
-    skill: "Frontend + Backend",
+    skill: "Platform Administration & Core Configuration",
   },
 ];
 
 export const certificationsStats = [
-  { value: 2, suffix: "", label: "Certifications" },
-  { value: 100, suffix: "%", label: "Pass rate" },
-  { value: 1, suffix: "", label: "Enterprise platform" },
+  { value: 1, suffix: "", label: "Verified Certification" },
+  { value: 2026, suffix: "", label: "CSA Passed" },
+  { value: 1, suffix: "", label: "Enterprise Platform" },
 ];

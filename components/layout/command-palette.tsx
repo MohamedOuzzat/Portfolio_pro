@@ -146,7 +146,7 @@ export function CommandPalette({
         keywords: "whoami easter egg bio morocco",
         action: () => {
           setEggText(
-            "Mohamed Ouzzat — Marrakech, MA · Full Stack + AI/LLM + ServiceNow CSA · Obsessed with the last 10% of craft."
+            "Mohamed Ouzzat — Marrakech, MA · YouCode (UM6P) · Full-Stack + AI/ML + ServiceNow CSA (2026)."
           );
         },
       },

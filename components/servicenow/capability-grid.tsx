@@ -11,8 +11,8 @@ import {
   Settings,
   MonitorSmartphone,
   ShoppingBag,
-  Plug,
-  Waypoints,
+  AlertCircle,
+  GitPullRequest,
   type LucideIcon,
 } from "lucide-react";
 import { FadeUp } from "@/components/motion/fade";
@@ -24,14 +24,11 @@ const iconMap: Record<string, LucideIcon> = {
   itsm: ShieldCheck,
   cmdb: Network,
   csdm: Boxes,
-  discovery: Radar,
   flow: Workflow,
-  script: FileCode2,
   rules: Settings,
-  client: MonitorSmartphone,
   catalog: ShoppingBag,
-  rest: Plug,
-  hub: Waypoints,
+  incident: AlertCircle,
+  change: GitPullRequest,
 };
 
 export function CapabilityGrid() {

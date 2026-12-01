@@ -4,14 +4,14 @@ import {
   Braces,
   Cloud,
   Code2,
-  Container,
   Cpu,
   Database,
+  Eye,
   GitBranch,
   Layers,
+  MessageSquareText,
   Server,
   Sparkles,
-  Terminal,
   Workflow,
 } from "lucide-react";
 
@@ -19,22 +19,23 @@ const rowOne = [
   { name: "Next.js 16", icon: Sparkles },
   { name: "React 19", icon: Code2 },
   { name: "TypeScript", icon: Braces },
-  { name: "Laravel / PHP 8", icon: Server },
-  { name: "ServiceNow CSA", icon: Workflow },
-  { name: "OpenAI & RAG", icon: Cpu },
   { name: "Tailwind CSS", icon: Layers },
-  { name: "MySQL & PostgreSQL", icon: Database },
+  { name: "shadcn/ui", icon: Layers },
+  { name: "Laravel 13", icon: Server },
+  { name: "PHP 8.3", icon: Code2 },
+  { name: "MySQL", icon: Database },
 ];
 
 const rowTwo = [
-  { name: "Flow Designer", icon: Workflow },
-  { name: "Python AI/ML", icon: Terminal },
-  { name: "Node.js", icon: Server },
-  { name: "REST & Sanctum", icon: GitBranch },
-  { name: "Docker", icon: Container },
-  { name: "Vercel & AWS", icon: Cloud },
-  { name: "Framer Motion", icon: Sparkles },
-  { name: "Java Spring Boot", icon: Code2 },
+  { name: "Python", icon: Code2 },
+  { name: "Scikit-learn", icon: Cpu },
+  { name: "TensorFlow & Keras", icon: Cpu },
+  { name: "YOLOv9 & CNN", icon: Eye },
+  { name: "NLP & NLTK", icon: MessageSquareText },
+  { name: "ServiceNow CSA", icon: Workflow },
+  { name: "ITSM · CMDB · CSDM", icon: Workflow },
+  { name: "Azure & Streamlit", icon: Cloud },
+  { name: "Git & GitHub", icon: GitBranch },
 ];
 
 function MarqueeRow({
@@ -60,7 +61,7 @@ function MarqueeRow({
               className="glass-card inline-flex shrink-0 items-center gap-2.5 rounded-full px-4 py-2 text-xs font-medium text-mist-200 transition-colors hover:border-violet-500/40 hover:text-mist-100"
             >
               <Icon className="size-3.5 text-cyan-400" />
-              <span className="font-mono whitespace-nowrap">{item.name}</span>
+              <span className="whitespace-nowrap font-mono">{item.name}</span>
             </div>
           );
         })}

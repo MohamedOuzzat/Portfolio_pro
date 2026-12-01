@@ -14,11 +14,11 @@ export function FlowDiagram() {
           <span className="h-px w-8 bg-aqua-400/50" />
         </div>
         <h2 className="font-display text-4xl font-bold tracking-tight text-mist-100 md:text-5xl">
-          The <span className="text-gradient-soft">Flow</span>
+          ITSM <span className="text-gradient-soft">Workflow</span>
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm text-mist-400">
-          A production incident lifecycle — from trigger to resolution — automated with Flow
-          Designer and Business Rules.
+          An enterprise Incident &amp; Change lifecycle aligned with ITSM processes and CMDB
+          service data.
         </p>
       </div>
 

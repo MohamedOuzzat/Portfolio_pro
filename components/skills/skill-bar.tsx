@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 
 export function SkillBar({
   name,
+  level,
   pct,
   color,
   gradientTo,
@@ -11,6 +12,7 @@ export function SkillBar({
   delay,
 }: {
   name: string;
+  level: string;
   pct: number;
   color: string;
   gradientTo: string;
@@ -27,8 +29,15 @@ export function SkillBar({
           />
           {name}
         </span>
-        <span className="font-mono text-xs font-semibold" style={{ color }}>
-          {pct}%
+        <span
+          className="rounded border px-1.5 py-0.5 font-mono text-[10px]"
+          style={{
+            color,
+            borderColor: `${color}35`,
+            background: `${color}12`,
+          }}
+        >
+          {level}
         </span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-overlay-strong">

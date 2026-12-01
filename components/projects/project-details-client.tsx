@@ -101,14 +101,19 @@ export function ProjectDetailsClient({
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
               <BlurReveal>
-                <div className="mb-4 flex items-center gap-3">
+                <div className="mb-4 flex flex-wrap items-center gap-2.5">
                   <span
                     className="rounded-md border px-2.5 py-1 font-mono text-[11px] font-bold tracking-wider"
                     style={{ color: project.color, borderColor: `${project.color}44`, background: `${project.color}1a` }}
                   >
-                    {project.tag.toUpperCase()}
+                    {project.categoryLabel.toUpperCase()}
                   </span>
-                  <span className="font-mono text-xs text-mist-500">{project.year}</span>
+                  <span className="font-mono text-xs text-mist-400">{project.year}</span>
+                  {project.context && (
+                    <span className="rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 font-mono text-[11px] text-cyan-400">
+                      {project.context}
+                    </span>
+                  )}
                 </div>
                 <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-tight text-mist-100 md:text-6xl">
                   <WordReveal text={project.name} />
@@ -125,18 +130,20 @@ export function ProjectDetailsClient({
                         rel="noopener noreferrer"
                         className="btn-accent inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-lg shadow-violet-500/25"
                       >
-                        Live Demo <ArrowUpRight className="size-4" />
+                        Live Website <ArrowUpRight className="size-4" />
                       </a>
                     </Magnetic>
                   )}
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-line bg-overlay px-6 py-3 text-sm font-semibold text-mist-100 transition-all hover:-translate-y-0.5 hover:border-primary-500/50 hover:text-primary-400"
-                  >
-                    <GithubIcon className="size-4" /> Source Code
-                  </a>
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-line bg-overlay px-6 py-3 text-sm font-semibold text-mist-100 transition-all hover:-translate-y-0.5 hover:border-primary-500/50 hover:text-primary-400"
+                    >
+                      <GithubIcon className="size-4" /> Source Code
+                    </a>
+                  )}
                 </div>
               </BlurReveal>
             </div>

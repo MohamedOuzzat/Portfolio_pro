@@ -5,9 +5,9 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Certifications — Mohamed Ouzzat",
   description:
-    "Certifications earned by Mohamed Ouzzat — ServiceNow CSA (Certified System Administrator) and full-stack web development credentials from YouCode × Simplon.",
+    "Verified certifications earned by Mohamed Ouzzat — ServiceNow Certified System Administrator (CSA, Passed 2026).",
   path: "/certifications",
-  keywords: ["Mohamed Ouzzat certifications", "ServiceNow CSA", "Mohamed Ouzzat ServiceNow Developer"],
+  keywords: ["Mohamed Ouzzat certifications", "ServiceNow CSA 2026", "Mohamed Ouzzat ServiceNow Developer"],
 });
 
 export default function CertificationsPage() {

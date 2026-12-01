@@ -10,14 +10,14 @@ export const defaultOpenGraphImage = {
   url: "/images/og-image.jpg",
   width: 1200,
   height: 1200,
-  alt: "Mohamed Ouzzat — Full Stack & ServiceNow Developer from Marrakech, Morocco",
+  alt: "Mohamed Ouzzat — Full-Stack Developer, AI & Machine Learning Enthusiast, ServiceNow Developer",
 };
 
 export const twitterCardImage = {
   url: "/images/og-image-twitter.jpg",
   width: 1200,
   height: 630,
-  alt: "Mohamed Ouzzat — Full Stack & ServiceNow Developer from Marrakech, Morocco",
+  alt: "Mohamed Ouzzat — Full-Stack Developer, AI & Machine Learning Enthusiast, ServiceNow Developer",
 };
 
 type OgImage = { url: string; width: number; height: number; alt: string } | string;
@@ -87,7 +87,11 @@ export function personJsonLd() {
     name: site.name,
     givenName: "Mohamed",
     familyName: "Ouzzat",
-    jobTitle: ["Full Stack Developer", "ServiceNow Developer", "Software Engineer"],
+    jobTitle: [
+      "Full-Stack Developer",
+      "AI & Machine Learning Enthusiast",
+      "ServiceNow Developer",
+    ],
     description: site.seoDescription,
     url: SITE_URL,
     email: `mailto:${site.email}`,
@@ -98,27 +102,35 @@ export function personJsonLd() {
       addressLocality: "Marrakech",
       addressCountry: "MA",
     },
+    knowsLanguage: ["Arabic", "French", "English"],
     knowsAbout: [
       "React",
       "Next.js",
       "TypeScript",
       "Laravel",
       "PHP",
+      "MySQL",
+      "Python",
+      "Machine Learning",
+      "Deep Learning",
+      "Computer Vision",
+      "NLP",
+      "Generative AI",
+      "LLMs",
       "ServiceNow",
       "ITSM",
+      "CMDB",
       "Tailwind CSS",
-      "MySQL",
       "REST APIs",
     ],
     sameAs: [site.github, site.linkedin],
     hasOccupation: [
-      { "@type": "Occupation", name: "Full Stack Developer" },
+      { "@type": "Occupation", name: "Full-Stack Developer" },
       { "@type": "Occupation", name: "ServiceNow Developer" },
-      { "@type": "Occupation", name: "Software Engineer" },
     ],
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: "YouCode × Simplon",
+      name: "YouCode (UM6P) – Youssoufia",
     },
   };
 }
@@ -128,7 +140,7 @@ export function websiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
-    name: `${site.name} — Full Stack & ServiceNow Developer Portfolio`,
+    name: `${site.name} — Full-Stack, AI & ServiceNow Portfolio`,
     url: SITE_URL,
     description: site.seoDescription,
     inLanguage: "en-US",
@@ -197,8 +209,8 @@ export function projectJsonLd(slug: string) {
     datePublished: `${project.year}-01-01`,
     author: { "@id": `${SITE_URL}/#person` },
     creator: { "@id": `${SITE_URL}/#person` },
-    programmingLanguage: project.stack[0] ?? "JavaScript",
-    codeRepository: project.githubUrl,
+    programmingLanguage: project.stack[0] ?? "TypeScript",
+    ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
     keywords: project.stack,
     applicationCategory: "DeveloperApplication",
     inLanguage: "en-US",
@@ -225,18 +237,14 @@ export function workExperienceJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `${site.name} — Professional Experience`,
+    name: `${site.name} — Experience & Training`,
     itemListElement: experience.map((exp, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
-        "@type": "JobPosting",
-        title: exp.role,
-        hiringOrganization: { "@type": "Organization", name: exp.company },
+        "@type": "Role",
+        roleName: exp.role,
         description: exp.description,
-        jobLocation: exp.location
-          ? { "@type": "Place", address: exp.location }
-          : undefined,
       },
     })),
   };

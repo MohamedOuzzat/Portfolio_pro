@@ -56,7 +56,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.name} — Full Stack · AI · ServiceNow Developer`,
+    default: `${site.name} — Full-Stack · AI & ML · ServiceNow Developer`,
     template: `%s`,
   },
   description: site.seoDescription,
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    title: `${site.name} — Full Stack · AI · ServiceNow Developer`,
+    title: `${site.name} — Full-Stack · AI & ML · ServiceNow Developer`,
     description: site.seoDescription,
     siteName: site.name,
     images: [
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Full Stack & ServiceNow Developer`,
+    title: `${site.name} — Full-Stack · AI & ML · ServiceNow Developer`,
     description: site.seoDescription,
     images: [`${SITE_URL}${twitterCardImage.url}`],
   },

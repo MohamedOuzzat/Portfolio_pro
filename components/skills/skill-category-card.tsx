@@ -49,11 +49,12 @@ export function SkillCategoryCard({
             <SkillBar
               key={skill.name}
               name={skill.name}
+              level={skill.level}
               pct={skill.pct}
               color={skill.color}
               gradientTo={category.color}
               blurb={skill.blurb}
-              delay={0.12 + i * 0.06}
+              delay={0.12 + i * 0.05}
             />
           ))}
         </div>

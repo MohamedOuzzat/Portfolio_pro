@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, Globe, Star } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 import { motion } from "framer-motion";
 import { TiltCard } from "@/components/motion/tilt-card";
@@ -53,13 +53,20 @@ export function ProjectCard({
             <h3 className="font-display text-xl font-bold tracking-tight text-mist-100 transition-colors group-hover:text-violet-400">
               {project.name}
             </h3>
-            <span className="font-mono text-[11px] text-mist-500">{project.year}</span>
+            <span className="shrink-0 font-mono text-[11px] text-mist-500">
+              {project.year}
+            </span>
           </div>
+          {project.context && (
+            <div className="mt-1 font-mono text-[11px] text-cyan-400">
+              {project.context}
+            </div>
+          )}
           <p className="mt-2 flex-1 text-sm leading-relaxed text-mist-400">
             {project.description}
           </p>
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.stack.slice(0, 5).map((s) => (
+            {project.stack.slice(0, 6).map((s) => (
               <span
                 key={s}
                 className="rounded-md border border-line bg-overlay px-2 py-0.5 font-mono text-[10px] text-mist-300"
@@ -73,17 +80,30 @@ export function ProjectCard({
               href={`/projects/${project.slug}`}
               className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-violet-500/35 bg-violet-500/10 py-2.5 text-xs font-semibold text-violet-400 transition-all hover:border-cyan-400/50 hover:bg-gradient-to-r hover:from-violet-500/20 hover:to-cyan-500/15 hover:text-mist-100"
             >
-              Case Study <ArrowUpRight className="size-3.5" />
+              Project Details <ArrowUpRight className="size-3.5" />
             </Link>
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.name} source on GitHub`}
-              className="inline-flex size-9 items-center justify-center rounded-xl border border-line bg-overlay text-mist-400 transition-all hover:border-violet-500/50 hover:text-mist-100"
-            >
-              <GithubIcon className="size-4" />
-            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.name} live website`}
+                className="inline-flex size-9 items-center justify-center rounded-xl border border-line bg-overlay text-mist-400 transition-all hover:border-cyan-500/50 hover:text-cyan-400"
+              >
+                <Globe className="size-4" />
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.name} source on GitHub`}
+                className="inline-flex size-9 items-center justify-center rounded-xl border border-line bg-overlay text-mist-400 transition-all hover:border-violet-500/50 hover:text-mist-100"
+              >
+                <GithubIcon className="size-4" />
+              </a>
+            )}
           </div>
         </div>
       </TiltCard>

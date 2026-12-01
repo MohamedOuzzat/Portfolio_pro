@@ -4,11 +4,16 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { buildMetadata, workExperienceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Experience — Mohamed Ouzzat",
+  title: "Experience & Education — Mohamed Ouzzat",
   description:
-    "The professional journey of Mohamed Ouzzat — from YouCode × Simplon full-stack training to enterprise ServiceNow development in Morocco.",
+    "Academic education, completed C-Digital Full-Stack Developer Internship, completed UX4MATION ServiceNow ITSM training, and ongoing studies at YouCode (UM6P), Youssoufia.",
   path: "/experience",
-  keywords: ["Mohamed Ouzzat experience", "ServiceNow developer Morocco", "YouCode Simplon Morocco"],
+  keywords: [
+    "Mohamed Ouzzat experience",
+    "C-Digital internship",
+    "UX4MATION ServiceNow training",
+    "YouCode UM6P Youssoufia",
+  ],
 });
 
 export default function ExperiencePage() {

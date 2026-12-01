@@ -5,29 +5,29 @@ export type Faq = {
 
 export const faqs: Faq[] = [
   {
-    question: "What kind of projects do you take on?",
+    question: "What kind of projects do you work on?",
     answer:
-      "I build premium web applications (Next.js + Laravel full stack) and enterprise ServiceNow solutions — automation flows, custom widgets, catalog items, and platform configuration. I'm also open to frontend-heavy brand work that needs real polish.",
+      "I build modern Full-Stack web applications using Next.js, React, TypeScript, Tailwind CSS, Laravel, PHP, and MySQL, alongside AI & Machine Learning projects in Python (Scikit-learn, TensorFlow, Computer Vision, and NLP) and ServiceNow ITSM platform configuration.",
   },
   {
-    question: "Are you available for internships or freelance?",
+    question: "Are you open to collaborations, internships, or freelance work?",
     answer:
-      "Yes. I'm actively looking for internship, collaboration and freelance opportunities. The best way to reach me is through the contact form or directly at mohamadzat6@gmail.com.",
+      "Yes. Alongside my ongoing Web Development training at YouCode (UM6P) in Youssoufia, I am open to meaningful collaborations, internships, and freelance projects. Reach me via the contact form or at mohamadzat6@gmail.com.",
   },
   {
-    question: "What does a typical engagement look like?",
+    question: "What does a typical collaboration look like?",
     answer:
-      "It starts with a short discovery call, then a written scope. I build in focused sprint cycles with working demos at each milestone, and I ship with tests and documentation where it matters.",
+      "It starts with a short discovery discussion and clear scope, followed by iterative milestones with clean code, well-structured APIs, and responsive UI delivery.",
   },
   {
     question: "Can you work across time zones?",
     answer:
-      "Absolutely. I work remotely from Marrakech (UTC+1) and keep overlap-friendly hours. I communicate daily over email or Slack depending on your preference.",
+      "Yes. I am based in Marrakech, Morocco (UTC+1) and collaborate easily with remote teams via email, GitHub, and async/sync check-ins.",
   },
   {
-    question: "Do you handle deployment and maintenance?",
+    question: "What languages do you communicate in?",
     answer:
-      "Yes — I deploy on Vercel/Netlify for Next.js and any PHP host for Laravel, and I can provide ongoing maintenance and support after launch.",
+      "I am a native Arabic speaker and communicate in both French (B1) and English (B1).",
   },
 ];
 

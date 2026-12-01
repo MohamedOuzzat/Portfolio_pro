@@ -11,22 +11,22 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Mohamed rebuilt our entire car rental flow and it went from 'works' to 'wow'. The trilingual PDF contracts alone saved us hours a day. A developer who genuinely cares about craft.",
-    name: "Client",
-    role: "Platform Owner",
-    company: "CARFORFAR",
-    initials: "MO",
-    gradient: "linear-gradient(135deg, #3B82F6, #A78BFA)",
+      "Mohamed contributed across both frontend and backend on CARFORFAR, bringing strong UI attention and reliable Laravel API integration during his internship.",
+    name: "Team Feedback",
+    role: "Project Review",
+    company: "CARFORFAR · C-Digital",
+    initials: "CD",
+    gradient: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
     rating: 5,
   },
   {
     quote:
       "Rare mix of frontend taste and backend rigor. Mohamed thinks about the user, the API contract, and the edge cases — usually before you ask.",
     name: "Mentor",
-    role: "Lead Instructor",
-    company: "YouCode × Simplon",
-    initials: "YS",
-    gradient: "linear-gradient(135deg, #A78BFA, #EC4899)",
+    role: "Technical Mentor",
+    company: "YouCode (UM6P)",
+    initials: "YC",
+    gradient: "linear-gradient(135deg, #a78bfa, #6366f1)",
     rating: 5,
   },
   {
@@ -35,18 +35,18 @@ export const testimonials: Testimonial[] = [
     name: "Colleague",
     role: "EasyColoc User",
     company: "Shared Household",
-    initials: "CH",
-    gradient: "linear-gradient(135deg, #F59E0B, #F43F5E)",
+    initials: "EC",
+    gradient: "linear-gradient(135deg, #22d3ee, #8b5cf6)",
     rating: 4,
   },
   {
     quote:
-      "Self-taught discipline plus a real eye for premium UI. Watching his portfolio evolve over a year was watching a developer level up in fast-forward.",
+      "Strong self-discipline and curiosity across Full-Stack engineering, Machine Learning projects, and ServiceNow platform fundamentals.",
     name: "Peer",
     role: "Fellow Developer",
-    company: "YouCode",
+    company: "YouCode (UM6P)",
     initials: "FD",
-    gradient: "linear-gradient(135deg, #8B5CF6, #22D3EE)",
+    gradient: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
     rating: 5,
   },
 ];

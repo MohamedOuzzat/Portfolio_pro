@@ -103,11 +103,10 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.85 }}
             className="mt-5 max-w-xl text-base leading-relaxed text-mist-400 md:text-lg"
           >
-            {site.tagline} I&apos;m a <span className="text-mist-100">React Developer</span>,{" "}
-            <span className="text-mist-100">Laravel Developer</span>, and{" "}
-            <span className="text-mist-100">Next.js Developer</span> based in Marrakech,
-            Morocco — <span className="text-mist-100">10+ shipped projects</span>, one obsession
-            with craft.
+            {site.tagline} I&apos;m a <span className="text-mist-100">Full-Stack Developer</span>,{" "}
+            <span className="text-mist-100">AI &amp; ML Enthusiast</span>, and{" "}
+            <span className="text-mist-100">ServiceNow CSA</span> based in Marrakech,
+            Morocco — training at <span className="text-mist-100">YouCode (UM6P)</span>.
           </motion.p>
 
           <motion.div

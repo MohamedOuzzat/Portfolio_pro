@@ -320,7 +320,7 @@ export function BootSequence() {
             <TiltCard className="relative overflow-hidden rounded-[2rem] border border-line-strong bg-ink-900 shadow-soft">
               <Image
                 src="/images/profile.jpg"
-                alt="Mohamed Ouzzat — Full Stack Developer, AI Engineer and ServiceNow Specialist from Marrakech, Morocco"
+                alt="Mohamed Ouzzat — Full-Stack Developer, AI & Machine Learning Enthusiast, and ServiceNow Developer from Marrakech, Morocco"
                 width={480}
                 height={520}
                 sizes="(max-width: 768px) 340px, 390px"
@@ -345,13 +345,13 @@ export function BootSequence() {
           <FloatingBadge
             className="-left-6 top-10 hidden sm:block"
             icon={<ShieldCheck className="size-4" />}
-            label="CSA Certified"
+            label="CSA Certified · 2026"
             delay={0.95}
           />
           <FloatingBadge
             className="-right-4 top-1/2 hidden sm:block"
             icon={<Cpu className="size-4" />}
-            label="AI / LLM"
+            label="AI & Machine Learning"
             delay={1.15}
           />
         </div>

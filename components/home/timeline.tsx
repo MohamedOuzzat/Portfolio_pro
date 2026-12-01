@@ -1,14 +1,29 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Route, School, Trophy, Building2 } from "lucide-react";
+import {
+  Award,
+  Briefcase,
+  Cpu,
+  GraduationCap,
+  Languages,
+  Wrench,
+} from "lucide-react";
 import { journey, experience } from "@/data/experience";
+import { languages } from "@/data/site";
 
-const iconMap = {
-  "2023": School,
-  "2024": Trophy,
-  "2025": Building2,
-  "2026": Route,
+const categoryIcon = {
+  Education: GraduationCap,
+  Experience: Briefcase,
+  Training: Wrench,
+  Certification: Award,
+  Projects: Cpu,
+} as const;
+
+const statusStyles = {
+  Completed: "border-emerald-500/35 bg-emerald-500/10 text-emerald-400",
+  Certified: "border-cyan-400/35 bg-cyan-400/10 text-cyan-400",
+  "In Progress": "border-violet-500/35 bg-violet-500/10 text-violet-400",
 } as const;
 
 export function Timeline() {
@@ -25,13 +40,14 @@ export function Timeline() {
         >
           <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400">
             <span className="h-px w-8 bg-cyan-500/50" />
-            {"// system history"}
+            {"// verified timeline"}
           </div>
           <h2 className="font-display text-4xl font-bold tracking-tight text-mist-100 md:text-5xl">
-            Runtime <span className="text-gradient">log</span>
+            Education, experience &amp; <span className="text-gradient">milestones</span>
           </h2>
           <p className="mt-5 text-base leading-relaxed text-mist-400 md:text-lg">
-            A chronological trace of my evolution — every commit counts.
+            A clear, accurate overview of my academic background, completed internship and
+            bootcamp training, certification, and AI/ML projects.
           </p>
         </motion.div>
 
@@ -43,11 +59,11 @@ export function Timeline() {
           />
 
           {journey.map((item, i) => {
-            const Icon = iconMap[item.year as keyof typeof iconMap] ?? Route;
+            const Icon = categoryIcon[item.category];
             const left = i % 2 === 0;
             return (
               <motion.div
-                key={`${item.year}-${item.title}`}
+                key={`${item.date}-${item.title}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
@@ -56,13 +72,12 @@ export function Timeline() {
                   left ? "md:justify-start" : "md:justify-end"
                 }`}
               >
-                {/* Node dot — cleanly aligned on mobile left-4 AND desktop center */}
                 <div
                   aria-hidden="true"
                   className="absolute left-4 top-5 z-10 -translate-x-1/2 md:left-1/2"
                 >
                   <div className="relative flex size-5 items-center justify-center">
-                    <span className="absolute inline-flex size-5 animate-ping rounded-full bg-violet-400 opacity-30" />
+                    <span className="absolute inline-flex size-5 animate-ping rounded-full bg-violet-400 opacity-25" />
                     <span className="relative size-3 rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 ring-4 ring-ink-950" />
                   </div>
                 </div>
@@ -74,7 +89,22 @@ export function Timeline() {
                 >
                   <div className="glass-card rounded-2xl p-6 transition-colors hover:border-violet-500/35">
                     <div
-                      className={`flex items-center gap-3 ${
+                      className={`flex flex-wrap items-center gap-2 ${
+                        left ? "md:justify-end" : ""
+                      }`}
+                    >
+                      <span className="rounded-md border border-line bg-overlay px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-mist-300">
+                        {item.category}
+                      </span>
+                      <span
+                        className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${statusStyles[item.status]}`}
+                      >
+                        {item.status}
+                      </span>
+                    </div>
+
+                    <div
+                      className={`mt-4 flex items-center gap-3 ${
                         left ? "md:flex-row-reverse" : ""
                       }`}
                     >
@@ -83,12 +113,16 @@ export function Timeline() {
                       </div>
                       <div>
                         <span className="font-mono text-xs font-bold text-cyan-400">
-                          {item.year}
+                          {item.date}
                         </span>
                         <h3 className="font-display text-lg font-bold text-mist-100">
                           {item.title}
                         </h3>
                       </div>
+                    </div>
+
+                    <div className="mt-1 font-mono text-[11px] text-mist-500">
+                      {item.organization}
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-mist-400">
                       {item.desc}
@@ -100,37 +134,49 @@ export function Timeline() {
           })}
         </div>
 
-        {/* Live roles */}
+        {/* Experience & Training Breakdown */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          className="mt-14 grid gap-4 md:grid-cols-1"
+          className="mt-14 grid gap-5 md:grid-cols-2"
         >
-          {experience.map((exp) => (
-            <div
-              key={exp.company}
-              className="glass-card flex flex-col gap-4 rounded-2xl p-6 transition-colors hover:border-violet-500/35 sm:flex-row sm:items-start"
-            >
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-cyan-500/25 bg-cyan-500/10 text-cyan-400">
-                <Building2 className="size-5" />
-              </div>
-              <div className="flex-1">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold text-mist-100">
-                    {exp.role}
-                  </h3>
-                  <span className="font-mono text-xs text-cyan-400">
-                    {exp.period}
+          {experience.map((exp) => {
+            const Icon = exp.icon === "building" ? Briefcase : Wrench;
+            return (
+              <div
+                key={`${exp.company}-${exp.period}`}
+                className="glass-card flex flex-col gap-4 rounded-2xl p-6 transition-colors hover:border-violet-500/35"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-cyan-500/25 bg-cyan-500/10 text-cyan-400">
+                      <Icon className="size-5" />
+                    </div>
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-mist-500">
+                        {exp.type}
+                      </span>
+                      <h3 className="font-display text-lg font-bold text-mist-100">
+                        {exp.role}
+                      </h3>
+                    </div>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${statusStyles[exp.status]}`}
+                  >
+                    {exp.status}
                   </span>
                 </div>
-                <div className="mt-0.5 font-mono text-xs text-violet-400">
-                  {exp.company} {exp.location ? `· ${exp.location}` : ""}
+
+                <div className="font-mono text-xs text-violet-400">
+                  {exp.company} · {exp.period}
+                  {exp.location ? ` · ${exp.location}` : ""}
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-mist-400">
+                <p className="text-sm leading-relaxed text-mist-400">
                   {exp.description}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
                   {exp.tags.map((t) => (
                     <span
                       key={t}
@@ -141,8 +187,41 @@ export function Timeline() {
                   ))}
                 </div>
               </div>
+            );
+          })}
+        </motion.div>
+
+        {/* Languages strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          className="glass-card mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center"
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex size-10 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10 text-violet-400">
+              <Languages className="size-5" />
+            </span>
+            <div>
+              <div className="font-display text-base font-bold text-mist-100">
+                Languages
+              </div>
+              <div className="font-mono text-xs text-mist-500">
+                Communication proficiency
+              </div>
             </div>
-          ))}
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            {languages.map((lang) => (
+              <div
+                key={lang.name}
+                className="inline-flex items-center gap-2 rounded-xl border border-line bg-overlay px-3.5 py-2 font-mono text-xs"
+              >
+                <span className="font-semibold text-mist-100">{lang.name}</span>
+                <span className="text-cyan-400">{lang.level}</span>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>

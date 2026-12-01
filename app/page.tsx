@@ -13,19 +13,20 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { buildMetadata, personJsonLd, profilePageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Mohamed Ouzzat — Full Stack · AI · ServiceNow Developer",
+  title: "Mohamed Ouzzat — Full-Stack Developer | AI & Machine Learning | ServiceNow",
   description:
-    "Mohamed Ouzzat — Full Stack Developer, AI/LLM Integration Engineer and ServiceNow Developer from Marrakech, Morocco. Building intelligent web applications with Next.js, React, TypeScript, Laravel, and automating enterprise ITSM with ServiceNow.",
+    "Mohamed Ouzzat — Full-Stack Developer, AI & Machine Learning Enthusiast, and ServiceNow Developer from Marrakech, Morocco, currently training at YouCode (UM6P), Youssoufia.",
   path: "/",
   keywords: [
     "Mohamed Ouzzat",
-    "Full Stack Developer Morocco",
-    "AI Developer",
-    "LLM Integration",
-    "GenAI",
-    "ServiceNow Developer",
+    "Full-Stack Developer Morocco",
+    "AI & Machine Learning Enthusiast",
+    "Generative AI",
+    "LLMs",
+    "ServiceNow CSA",
     "Next.js",
     "Laravel",
+    "Python",
   ],
   type: "website",
 });

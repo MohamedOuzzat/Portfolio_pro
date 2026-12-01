@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ShieldCheck, Trophy, Cpu } from "lucide-react";
+import { ShieldCheck, BookOpen, Layers } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { FadeUp } from "@/components/motion/fade";
 import { Counter } from "@/components/motion/counter";
@@ -14,14 +14,14 @@ import { snStats } from "@/data/servicenow";
 export const metadata: Metadata = buildMetadata({
   title: "ServiceNow — Mohamed Ouzzat, CSA Certified ServiceNow Developer",
   description:
-    "Mohamed Ouzzat — CSA-certified ServiceNow Developer. ITSM, CMDB, Flow Designer automation, Service Portal widgets and enterprise ServiceNow solutions.",
+    "Mohamed Ouzzat — ServiceNow Certified System Administrator (CSA, 2026) with completed UX4MATION ServiceNow ITSM bootcamp training covering Incident, Problem & Change Management, CMDB, and CSDM.",
   path: "/servicenow",
   keywords: [
     "Mohamed Ouzzat ServiceNow Developer",
-    "ServiceNow developer Morocco",
-    "ServiceNow CSA",
-    "ITSM automation",
-    "Flow Designer",
+    "ServiceNow CSA 2026",
+    "ITSM",
+    "CMDB",
+    "CSDM",
   ],
 });
 
@@ -31,20 +31,20 @@ export default function ServiceNowPage() {
       <JsonLd data={personJsonLd()} />
       <PageHeader
         eyebrow="// servicenow"
-        title="Enterprise ServiceNow"
-        highlight="Dashboard"
-        description="A CSA-certified developer's view of the platform — capabilities, automation flows, and hands-on ServiceNow work."
+        title="ServiceNow"
+        highlight="ITSM & Platform"
+        description="ServiceNow Certified System Administrator (CSA, 2026) trained in ITSM processes, CMDB/CSDM fundamentals, and core platform configuration."
       />
 
       {/* Stats */}
-      <section className="border-b border-line bg-ink-900/40 py-12">
+      <section className="border-b border-line bg-ink-900/25 py-12">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 md:grid-cols-4 md:px-8">
           {snStats.map((s, i) => (
             <FadeUp key={s.label} delay={i * 0.08} className="text-center">
               <div className="font-display text-4xl font-bold text-gradient">
-                <Counter target={s.value} suffix={s.suffix} decimals={s.value % 1 !== 0 ? 1 : 0} />
+                <Counter target={s.value} suffix={s.suffix} />
               </div>
-              <div className="mt-2 text-xs uppercase tracking-[0.14em] text-mist-500">
+              <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-mist-500">
                 {s.label}
               </div>
             </FadeUp>
@@ -58,44 +58,45 @@ export default function ServiceNowPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <Parallax offset={30} className="relative mx-auto w-full max-w-sm">
               <div
-                aria-hidden
-                className="absolute -inset-4 rounded-[1.75rem] bg-aqua-400/15 blur-2xl"
+                aria-hidden="true"
+                className="absolute -inset-4 rounded-[1.75rem] bg-cyan-400/15 blur-2xl"
               />
-              <div className="relative overflow-hidden rounded-2xl border border-aqua-400/25 shadow-soft">
+              <div className="relative overflow-hidden rounded-2xl border border-cyan-400/25 shadow-soft">
                 <Image
                   src="/images/csa-cert.jpg"
-                  alt="Mohamed Ouzzat ServiceNow CSA Certification — Certified System Administrator"
+                  alt="Mohamed Ouzzat ServiceNow CSA Certification — Certified System Administrator (2026)"
                   width={736}
                   height={736}
+                  sizes="(max-width: 768px) 100vw, 384px"
                   className="h-auto w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
             </Parallax>
             <div>
-              <div className="mb-4 flex items-center gap-2 font-mono text-xs tracking-widest text-aqua-400 uppercase">
-                <span className="h-px w-8 bg-aqua-400/50" />
-                certification
+              <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400">
+                <span className="h-px w-8 bg-cyan-400/50" />
+                certification · passed 2026
               </div>
               <h2 className="font-display text-4xl font-bold tracking-tight text-mist-100 md:text-5xl">
                 ServiceNow Certified{" "}
-                <span className="text-gradient-soft">System Administrator</span>
+                <span className="text-gradient">System Administrator</span>
               </h2>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-mist-400">
-                Hands-on, production experience configuring the ServiceNow platform — user
-                administration, table schemas, security rules, workflow automation, and the
-                Service Catalog — applied to live ITSM implementations.
+                Successfully obtained the ServiceNow Certified System Administrator (CSA)
+                certification in 2026, complemented by the completed UX4MATION ServiceNow
+                ITSM training program (03 August 2026 – 14 August 2026).
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {[
                   "Platform Administration",
-                  "Workflows",
-                  "Business Rules",
-                  "Security Rules",
-                  "Service Catalog",
+                  "ITSM",
+                  "CMDB",
+                  "CSDM",
+                  "Incident & Change Management",
                 ].map((t) => (
                   <span
                     key={t}
-                    className="rounded-lg border border-aqua-400/25 bg-aqua-400/8 px-3 py-1.5 font-mono text-xs text-aqua-400"
+                    className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 font-mono text-xs text-cyan-400"
                   >
                     {t}
                   </span>
@@ -107,7 +108,7 @@ export default function ServiceNowPage() {
       </section>
 
       {/* Flow diagram */}
-      <section className="border-y border-line bg-ink-900/40 py-20">
+      <section className="border-y border-line bg-ink-900/25 py-20">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <FlowDiagram />
         </div>
@@ -117,47 +118,55 @@ export default function ServiceNowPage() {
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-14 max-w-3xl">
-            <div className="mb-4 flex items-center gap-2 font-mono text-xs tracking-widest text-aqua-400 uppercase">
-              <span className="h-px w-8 bg-aqua-400/50" />
+            <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400">
+              <span className="h-px w-8 bg-cyan-400/50" />
               capabilities
             </div>
             <h2 className="font-display text-4xl font-bold tracking-tight text-mist-100 md:text-5xl">
-              Platform <span className="text-gradient-soft">Capabilities</span>
+              Platform <span className="text-gradient">Focus Areas</span>
             </h2>
           </div>
           <CapabilityGrid />
         </div>
       </section>
 
-      {/* Extra widgets */}
-      <section className="border-t border-line bg-ink-900/40 py-20">
+      {/* Training & methodology */}
+      <section className="border-t border-line bg-ink-900/25 py-20">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="grid gap-6 md:grid-cols-3">
             <FadeUp>
-              <div className="glass-card h-full rounded-xl p-7">
-                <ShieldCheck className="size-6 text-aqua-400" />
-                <h3 className="mt-4 font-display text-lg font-bold text-mist-100">Governance first</h3>
+              <div className="glass-card h-full rounded-2xl p-7">
+                <ShieldCheck className="size-6 text-cyan-400" />
+                <h3 className="mt-4 font-display text-lg font-bold text-mist-100">
+                  Core Administration
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-mist-400">
-                  Everything I build respects ACLs, update sets and change management — no
-                  shadow config.
+                  Platform configuration, user/group governance, tables, forms, and core
+                  administration validated by ServiceNow CSA (2026).
                 </p>
               </div>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <div className="glass-card h-full rounded-xl p-7">
-                <Trophy className="size-6 text-aqua-400" />
-                <h3 className="mt-4 font-display text-lg font-bold text-mist-100">Flow over code</h3>
+              <div className="glass-card h-full rounded-2xl p-7">
+                <BookOpen className="size-6 text-cyan-400" />
+                <h3 className="mt-4 font-display text-lg font-bold text-mist-100">
+                  UX4MATION Bootcamp (Completed)
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-mist-400">
-                  Flow Designer and no-code first, scripts only where genuine logic demands them.
+                  Completed intensive ServiceNow ITSM training (03–14 August 2026) focused
+                  on Incident, Problem &amp; Change Management and enterprise workflows.
                 </p>
               </div>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <div className="glass-card h-full rounded-xl p-7">
-                <Cpu className="size-6 text-aqua-400" />
-                <h3 className="mt-4 font-display text-lg font-bold text-mist-100">Integration ready</h3>
+              <div className="glass-card h-full rounded-2xl p-7">
+                <Layers className="size-6 text-cyan-400" />
+                <h3 className="mt-4 font-display text-lg font-bold text-mist-100">
+                  CMDB &amp; CSDM
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-mist-400">
-                  REST APIs and IntegrationHub to connect ServiceNow with the rest of the stack.
+                  Solid grounding in Configuration Management Database (CMDB) concepts and
+                  CSDM alignment for structured IT service data.
                 </p>
               </div>
             </FadeUp>

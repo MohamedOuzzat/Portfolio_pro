@@ -10,13 +10,13 @@ import {
   Code2,
   Target,
   Lightbulb,
-  Gauge,
+  Layers,
 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { TiltCard } from "@/components/motion/tilt-card";
 
 export function CaseStudies() {
-  const featured = projects.filter((p) => p.featured).slice(0, 4);
+  const featured = projects.filter((p) => p.featured);
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScroll, setCanScroll] = useState({ left: false, right: true });
 
@@ -49,6 +49,8 @@ export function CaseStudies() {
     el.scrollBy({ left: amount * dir, behavior: "smooth" });
   };
 
+  const remainingCount = Math.max(0, projects.length - featured.length);
+
   return (
     <section className="relative overflow-hidden border-y border-line bg-ink-900/25 py-24 md:py-28">
       <div aria-hidden="true" className="neural-grid absolute inset-0 opacity-35" />
@@ -63,13 +65,14 @@ export function CaseStudies() {
           >
             <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400">
               <span className="h-px w-8 bg-cyan-500/50" />
-              {"// case studies"}
+              {"// featured projects"}
             </div>
             <h2 className="font-display text-4xl font-bold tracking-tight text-mist-100 md:text-5xl">
-              Deployed <span className="text-gradient">systems</span>
+              Selected <span className="text-gradient">projects</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-mist-400 md:text-lg">
-              Real problems, engineered solutions, measured results. Scroll the pipeline.
+              Full-Stack web platforms, Machine Learning, Computer Vision, NLP, and time-series
+              forecasting projects built in 2026.
             </p>
           </motion.div>
 
@@ -110,14 +113,13 @@ export function CaseStudies() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.55, delay: i * 0.08 }}
+              transition={{ duration: 0.55, delay: i * 0.06 }}
               className="w-[330px] shrink-0 snap-start sm:w-[390px] md:w-[430px]"
             >
               <TiltCard
                 data-cursor-label="VIEW"
                 className="case-study-card group flex h-full flex-col"
               >
-                {/* Gradient top strip */}
                 <div
                   aria-hidden="true"
                   className="h-1 w-full"
@@ -126,8 +128,7 @@ export function CaseStudies() {
                   }}
                 />
                 <div className="flex flex-1 flex-col p-7">
-                  {/* Tag + year */}
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className="rounded-md px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
                       style={{
@@ -136,14 +137,14 @@ export function CaseStudies() {
                         border: `1px solid ${p.color}38`,
                       }}
                     >
-                      {p.tag}
+                      {p.categoryLabel}
                     </span>
                     <span className="font-mono text-[11px] text-mist-500">
                       {p.year}
+                      {p.context ? ` · ${p.context}` : ""}
                     </span>
                   </div>
 
-                  {/* Title */}
                   <h3 className="mt-5 font-display text-2xl font-bold text-mist-100 transition-colors group-hover:text-violet-400">
                     {p.name}
                   </h3>
@@ -151,7 +152,6 @@ export function CaseStudies() {
                     {p.description}
                   </p>
 
-                  {/* Problem / Solution / Result */}
                   <div className="mt-6 space-y-4 border-t border-line pt-5">
                     <div className="flex gap-3">
                       <Target
@@ -160,7 +160,7 @@ export function CaseStudies() {
                       />
                       <div>
                         <div className="font-mono text-[10px] uppercase tracking-wider text-mist-500">
-                          Problem
+                          Focus
                         </div>
                         <p className="mt-1 text-xs leading-relaxed text-mist-200">
                           {p.challenges[0]}
@@ -174,7 +174,7 @@ export function CaseStudies() {
                       />
                       <div>
                         <div className="font-mono text-[10px] uppercase tracking-wider text-mist-500">
-                          Solution
+                          Approach
                         </div>
                         <p className="mt-1 text-xs leading-relaxed text-mist-200">
                           {p.solutions[0]}
@@ -182,39 +182,26 @@ export function CaseStudies() {
                       </div>
                     </div>
                     <div className="flex gap-3">
-                      <Gauge
+                      <Layers
                         className="mt-0.5 size-4 shrink-0"
                         style={{ color: inkColor }}
                       />
                       <div>
                         <div className="font-mono text-[10px] uppercase tracking-wider text-mist-500">
-                          Result
+                          Key Stack
                         </div>
-                        <div className="mt-1.5 flex flex-wrap gap-2">
-                          {p.results.slice(0, 3).map((r) => (
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {p.stack.map((s) => (
                             <span
-                              key={r.label}
-                              className="rounded-md border border-line bg-overlay px-2 py-0.5 font-mono text-[10px] text-mist-200"
+                              key={s}
+                              className="rounded-md border border-line bg-overlay px-2 py-0.5 font-mono text-[10px] text-mist-300"
                             >
-                              <span style={{ color: inkColor }}>{r.metric}</span>{" "}
-                              {r.label}
+                              {s}
                             </span>
                           ))}
                         </div>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Stack + CTA */}
-                  <div className="mt-6 flex flex-wrap gap-1.5">
-                    {p.stack.slice(0, 4).map((s) => (
-                      <span
-                        key={s}
-                        className="rounded-md border border-line bg-overlay px-2 py-0.5 font-mono text-[10px] text-mist-400"
-                      >
-                        {s}
-                      </span>
-                    ))}
                   </div>
 
                   <div className="mt-auto pt-6">
@@ -224,7 +211,7 @@ export function CaseStudies() {
                       style={{ color: p.color }}
                     >
                       <Code2 className="size-4" />
-                      Read the case study
+                      View project details
                       <ArrowUpRight className="size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                     </Link>
                   </div>
@@ -247,10 +234,10 @@ export function CaseStudies() {
           >
             <div>
               <div className="font-display text-3xl font-bold text-gradient">
-                +4 more
+                +{remainingCount} more
               </div>
               <p className="mt-2 font-mono text-xs text-mist-400">
-                Browse the full archive
+                Browse all {projects.length} projects
               </p>
               <span className="mt-4 inline-block font-mono text-xs text-cyan-400">
                 all projects →
@@ -263,7 +250,7 @@ export function CaseStudies() {
       <div className="relative mx-auto mt-8 max-w-7xl px-5 md:px-8">
         <div className="flex items-center gap-2 font-mono text-[11px] text-mist-500">
           <span className="inline-block size-1.5 animate-pulse-dot rounded-full bg-cyan-400" />
-          Swipe or use the arrows to explore the pipeline
+          Swipe or use the arrows to browse featured projects
         </div>
       </div>
     </section>

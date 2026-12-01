@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Compass, Eye, Rocket } from "lucide-react";
+import { ArrowUpRight, Compass, Eye, Languages, Rocket } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { FadeUp } from "@/components/motion/fade";
 import { WordReveal, BlurReveal } from "@/components/motion/reveal";
@@ -11,20 +11,26 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { GlowCard } from "@/components/motion/glow-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildMetadata, personJsonLd } from "@/lib/seo";
-import { site } from "@/data/site";
-import { journey, aboutStats, experience } from "@/data/experience";
+import { languages, site } from "@/data/site";
+import { aboutStats, education, experience } from "@/data/experience";
 
 export const metadata: Metadata = buildMetadata({
   title: "About — Mohamed Ouzzat",
   description:
-    "The story, mission and vision of Mohamed Ouzzat — Full Stack & ServiceNow Developer from Marrakech, Morocco. Learn how I build premium web apps with Next.js, React, Laravel and ServiceNow.",
+    "Mohamed Ouzzat — Full-Stack Developer, AI & Machine Learning Enthusiast, and ServiceNow Developer from Marrakech, Morocco, currently pursuing training at YouCode (UM6P), Youssoufia.",
   path: "/about",
   keywords: [
     "About Mohamed Ouzzat",
-    "Mohamed Ouzzat Full Stack Developer",
-    "Mohamed Ouzzat Morocco",
+    "Mohamed Ouzzat YouCode UM6P",
+    "Full-Stack Developer Morocco",
   ],
 });
+
+const statusStyle = {
+  Completed: "border-emerald-500/35 bg-emerald-500/10 text-emerald-400",
+  Certified: "border-cyan-400/35 bg-cyan-400/10 text-cyan-400",
+  "In Progress": "border-violet-500/35 bg-violet-500/10 text-violet-400",
+} as const;
 
 export default function AboutPage() {
   return (
@@ -32,12 +38,12 @@ export default function AboutPage() {
       <JsonLd data={personJsonLd()} />
       <PageHeader
         eyebrow="// about"
-        title="Turning curiosity into"
-        highlight="craft"
-        description="A developer journey measured in shipped products, enterprise automation, and an unreasonable love for detail."
+        title="Mohamed"
+        highlight="Ouzzat"
+        description={site.role}
       />
 
-      {/* Story */}
+      {/* Profile Story */}
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
@@ -49,7 +55,7 @@ export default function AboutPage() {
               <div className="relative overflow-hidden rounded-[1.75rem] border border-line-strong shadow-soft">
                 <Image
                   src="/images/profile.jpg"
-                  alt="Mohamed Ouzzat portrait — Full Stack & ServiceNow Developer, Marrakech Morocco"
+                  alt="Mohamed Ouzzat portrait — Full-Stack Developer, AI & Machine Learning Enthusiast, and ServiceNow Developer from Marrakech, Morocco"
                   width={900}
                   height={1000}
                   sizes="(max-width: 1024px) 100vw, 440px"
@@ -65,37 +71,18 @@ export default function AboutPage() {
             <div>
               <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400">
                 <span className="h-px w-8 bg-cyan-500/50" />
-                the story
+                professional profile
               </div>
               <h2 className="font-display text-4xl font-bold tracking-tight text-mist-100 md:text-5xl">
-                <WordReveal text="I build software that" className="block" />{" "}
-                <span className="text-gradient">feels effortless</span>
+                <WordReveal text="Software Engineering," className="block" />{" "}
+                <span className="text-gradient">AI &amp; ServiceNow</span>
               </h2>
               <div className="mt-6 space-y-4 text-base leading-relaxed text-mist-400">
-                <BlurReveal>
-                  <p>
-                    I&apos;m Mohamed Ouzzat, a Full Stack Developer based in Marrakech,
-                    currently training at{" "}
-                    <span className="text-mist-100">YouCode × Simplon</span> and building
-                    enterprise ServiceNow solutions and premium web applications.
-                  </p>
-                </BlurReveal>
-                <BlurReveal delay={0.08}>
-                  <p>
-                    My work sits where{" "}
-                    <span className="text-mist-100">frontend taste</span> meets{" "}
-                    <span className="text-mist-100">backend rigor</span>. I obsess over the
-                    last 10% — the easing curve, the API contract, the edge case — because
-                    that&apos;s what separates software that works from software people love.
-                  </p>
-                </BlurReveal>
-                <BlurReveal delay={0.16}>
-                  <p>
-                    Alongside web development, I&apos;m a CSA-certified ServiceNow developer
-                    automating enterprise ITSM workflows, and I&apos;m actively exploring
-                    the <span className="text-mist-100">AI/ML pathway</span> at YouCode.
-                  </p>
-                </BlurReveal>
+                {site.profileParagraphs.map((paragraph, i) => (
+                  <BlurReveal key={i} delay={i * 0.07}>
+                    <p>{paragraph}</p>
+                  </BlurReveal>
+                ))}
               </div>
 
               <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -104,11 +91,11 @@ export default function AboutPage() {
                     <Compass className="size-5" />
                   </div>
                   <h3 className="mt-4 font-display text-lg font-bold text-mist-100">
-                    Mission
+                    Focus
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist-400">
-                    Build software that is fast, accessible and beautiful — and ship it into
-                    production, not just into portfolios.
+                    Combining Full-Stack web development with Artificial Intelligence,
+                    Machine Learning, and ServiceNow platform skills.
                   </p>
                 </GlowCard>
                 <GlowCard color="rgba(34,211,238,0.2)" className="p-6">
@@ -116,11 +103,11 @@ export default function AboutPage() {
                     <Eye className="size-5" />
                   </div>
                   <h3 className="mt-4 font-display text-lg font-bold text-mist-100">
-                    Vision
+                    Emerging Tech
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist-400">
-                    Become a senior full-stack engineer who blends product design with
-                    enterprise platform thinking.
+                    Actively exploring Generative AI, Large Language Models (LLMs), and
+                    Agentic AI alongside continuous engineering learning.
                   </p>
                 </GlowCard>
               </div>
@@ -145,17 +132,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Journey timeline */}
+      {/* Education Timeline */}
       <section className="py-24">
         <div className="mx-auto max-w-4xl px-5 md:px-8">
           <div className="mb-14 text-center">
             <div className="mb-4 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400">
               <span className="h-px w-8 bg-cyan-500/50" />
-              the journey
+              education timeline
               <span className="h-px w-8 bg-cyan-500/50" />
             </div>
             <h2 className="font-display text-4xl font-bold tracking-tight text-mist-100 md:text-5xl">
-              Developer <span className="text-gradient">Journey</span>
+              Academic <span className="text-gradient">Journey</span>
             </h2>
           </div>
 
@@ -164,8 +151,8 @@ export default function AboutPage() {
               aria-hidden="true"
               className="absolute bottom-0 left-[19px] top-0 w-px bg-gradient-to-b from-violet-500 via-cyan-500/40 to-transparent md:left-1/2 md:-translate-x-1/2"
             />
-            {journey.map((step, i) => (
-              <FadeUp key={`${step.year}-${step.title}`} delay={i * 0.05}>
+            {education.map((step, i) => (
+              <FadeUp key={`${step.period}-${step.title}`} delay={i * 0.06}>
                 <div
                   className={`relative mb-10 flex gap-6 md:items-center ${
                     i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
@@ -180,12 +167,28 @@ export default function AboutPage() {
                     }`}
                   >
                     <div className="glass-card rounded-2xl p-6">
-                      <div className="font-mono text-xs text-cyan-400">{step.year}</div>
-                      <h3 className="mt-1.5 font-display text-lg font-bold text-mist-100">
+                      <div
+                        className={`flex flex-wrap items-center gap-2 ${
+                          i % 2 === 0 ? "md:justify-end" : ""
+                        }`}
+                      >
+                        <span className="font-mono text-xs font-bold text-cyan-400">
+                          {step.period}
+                        </span>
+                        <span
+                          className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${statusStyle[step.status]}`}
+                        >
+                          {step.status}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 font-display text-lg font-bold text-mist-100">
                         {step.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-mist-400">
-                        {step.desc}
+                      <div className="mt-0.5 font-mono text-xs text-violet-400">
+                        {step.institution} · {step.location}
+                      </div>
+                      <p className="mt-2.5 text-sm leading-relaxed text-mist-400">
+                        {step.description}
                       </p>
                     </div>
                   </div>
@@ -196,40 +199,54 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Experience cards */}
+      {/* Experience & Training + Languages */}
       <section className="border-t border-line bg-ink-900/25 py-24">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-14 text-center">
             <div className="mb-4 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-400">
               <span className="h-px w-8 bg-cyan-500/50" />
-              where I&apos;ve worked
+              experience &amp; training
               <span className="h-px w-8 bg-cyan-500/50" />
             </div>
             <h2 className="font-display text-4xl font-bold tracking-tight text-mist-100 md:text-5xl">
-              Experience <span className="text-gradient">Cards</span>
+              Completed <span className="text-gradient">Internships &amp; Training</span>
             </h2>
           </div>
-          <div className="grid gap-6 md:grid-cols-1">
+
+          <div className="grid gap-6 md:grid-cols-2">
             {experience.map((exp, i) => (
-              <FadeUp key={exp.company} delay={i * 0.1}>
-                <GlowCard className="p-7">
-                  <div className="flex items-center gap-4">
-                    <div className="flex size-12 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10 font-display text-sm font-bold text-violet-400">
-                      {exp.icon === "building" ? "UX" : "YC"}
-                    </div>
-                    <div>
-                      <div className="font-display text-lg font-bold text-mist-100">
-                        {exp.company}
+              <FadeUp key={`${exp.company}-${exp.period}`} delay={i * 0.08} className="h-full">
+                <GlowCard className="flex h-full flex-col p-7">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-4">
+                      <div className="flex size-12 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10 font-display text-sm font-bold text-violet-400">
+                        {exp.company.slice(0, 2).toUpperCase()}
                       </div>
-                      <div className="font-mono text-xs text-cyan-400">
-                        {exp.period} · {exp.role}
+                      <div>
+                        <div className="font-mono text-[10px] uppercase tracking-wider text-cyan-400">
+                          {exp.type}
+                        </div>
+                        <div className="font-display text-lg font-bold text-mist-100">
+                          {exp.company}
+                        </div>
+                        <div className="font-mono text-xs text-mist-400">
+                          {exp.period}
+                        </div>
                       </div>
                     </div>
+                    <span
+                      className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${statusStyle[exp.status]}`}
+                    >
+                      {exp.status}
+                    </span>
                   </div>
-                  <p className="mt-5 text-sm leading-relaxed text-mist-400">
+                  <div className="mt-4 text-sm font-semibold text-mist-200">
+                    {exp.role}
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-mist-400">
                     {exp.description}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
                     {exp.tags.map((t) => (
                       <span
                         key={t}
@@ -243,6 +260,36 @@ export default function AboutPage() {
               </FadeUp>
             ))}
           </div>
+
+          {/* Languages */}
+          <FadeUp delay={0.12} className="mt-8">
+            <div className="glass-card flex flex-col items-start justify-between gap-4 rounded-2xl p-7 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-3.5">
+                <span className="flex size-11 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-400">
+                  <Languages className="size-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-mist-100">
+                    Languages
+                  </h3>
+                  <p className="font-mono text-xs text-mist-500">
+                    Spoken and written proficiency
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {languages.map((l) => (
+                  <div
+                    key={l.name}
+                    className="rounded-xl border border-line bg-overlay px-4 py-2 font-mono text-xs"
+                  >
+                    <span className="font-semibold text-mist-100">{l.name}:</span>{" "}
+                    <span className="text-cyan-400">{l.level}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </FadeUp>
         </div>
       </section>
 
@@ -252,11 +299,11 @@ export default function AboutPage() {
           <BlurReveal>
             <Rocket className="mx-auto size-8 text-cyan-400" />
             <h2 className="mt-6 font-display text-4xl font-bold tracking-tight text-mist-100">
-              Want to see it in action?
+              Want to see my work?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base text-mist-400">
-              Explore the projects I&apos;ve shipped, or get in touch to start something new
-              together.
+              Explore my Full-Stack and AI/Machine Learning projects, or get in touch to
+              collaborate.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Magnetic strength={0.22}>
