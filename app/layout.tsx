@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
@@ -141,7 +142,11 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <Script
+          id="theme-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
         <JsonLd data={personJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <JsonLd data={organizationJsonLd()} />
