@@ -43,6 +43,7 @@ export type Project = {
   process: ProjectProcessStep[];
   results: { metric: string; label: string }[];
   codeSnippet: { tab: string; lang: string; lines: string[] };
+  image?: string;
 };
 
 export const projects: Project[] = [
@@ -74,6 +75,7 @@ export const projects: Project[] = [
     color: "#8b5cf6",
     year: "2026",
     role: "Full-Stack Developer Intern · C-Digital",
+    image: "/images/projects/carforfar.jpg",
     highlights: [
       { label: "Year", value: "2026" },
       { label: "Context", value: "C-Digital" },
@@ -197,6 +199,7 @@ export const projects: Project[] = [
     color: "#22d3ee",
     year: "2026",
     role: "AI & Machine Learning Developer",
+    image: "/images/projects/mindscope.jpg",
     highlights: [
       { label: "Year", value: "2026" },
       { label: "Domain", value: "ML / Data" },
@@ -287,6 +290,7 @@ export const projects: Project[] = [
     color: "#38bdf8",
     year: "2026",
     role: "Computer Vision Developer",
+    image: "/images/projects/roadvision-ai.jpg",
     highlights: [
       { label: "Year", value: "2026" },
       { label: "Model", value: "YOLOv9" },
@@ -457,6 +461,7 @@ export const projects: Project[] = [
     color: "#22d3ee",
     year: "2026",
     role: "ML & Data Engineering Developer",
+    image: "/images/projects/electricity-consumption-forecasting.jpg",
     highlights: [
       { label: "Year", value: "2026" },
       { label: "Domain", value: "Time Series" },

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Project } from "@/data/projects";
 
 export function ProjectVisual({
@@ -7,6 +8,24 @@ export function ProjectVisual({
   project: Project;
   className?: string;
 }) {
+  if (project.image) {
+    return (
+      <div className={`relative overflow-hidden bg-[#06060b] ${className ?? ""}`}>
+        <Image
+          src={project.image}
+          alt={`${project.name} preview`}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06060b]/45 via-transparent to-transparent"
+        />
+      </div>
+    );
+  }
+
   const from = `${project.color}28`;
   return (
     <div
