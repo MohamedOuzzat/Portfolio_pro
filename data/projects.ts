@@ -194,7 +194,7 @@ export const projects: Project[] = [
     longDescription:
       "LogiFlow (formerly SmartLogi) is a parcel delivery management system built with a FastAPI backend and a Next.js frontend. Managers, drivers and sender clients each get their own workspace, every parcel follows a strict five-step lifecycle with a full history, anyone can track a shipment by its number, and a support chatbot answers questions about it.",
     stack: ["Next.js 16", "TypeScript", "FastAPI", "Python", "PostgreSQL", "JWT", "SQLAlchemy", "Groq LLM", "pytest"],
-    liveUrl: "https://logiflow-3w0eslg5n-2003ggs-projects.vercel.app/",
+    liveUrl: "https://logiflow-ia.vercel.app/",
     githubUrl: "https://github.com/MohamedOuzzat/SmartLogi",
     featured: true,
     color: "#f97316",
@@ -285,7 +285,7 @@ export const projects: Project[] = [
     longDescription:
       "Relay is an e-commerce customer support assistant with a FastAPI API and a Next.js chat interface. Every message is classified into an intent and category, then answered with a streamed reply. The project includes a data preparation pipeline and a QLoRA fine-tuning workflow for Llama 3.2 3B. The public demo answers by retrieving the closest reply from the training data.",
     stack: ["Python", "FastAPI", "Next.js", "TypeScript", "scikit-learn", "Llama 3.2", "QLoRA"],
-    liveUrl: "https://relay-j03ycvua7-2003ggs-projects.vercel.app/",
+    liveUrl: "https://relay-ia.vercel.app/",
     githubUrl: "https://github.com/MohamedOuzzat/CustomerSupport",
     featured: true,
     color: "#14b8a6",
