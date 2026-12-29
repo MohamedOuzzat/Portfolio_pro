@@ -44,6 +44,7 @@ export type Project = {
   results: { metric: string; label: string }[];
   codeSnippet: { tab: string; lang: string; lines: string[] };
   image?: string;
+  gallery?: { src: string; caption: string }[];
 };
 
 export const projects: Project[] = [
@@ -179,6 +180,96 @@ export const projects: Project[] = [
         "  Route::apiResource('bookings', BookingController::class);",
         "  Route::apiResource('admin/fleet', AdminFleetController::class);",
         "});",
+      ],
+    },
+  },
+  {
+    slug: "logiflow",
+    name: "LogiFlow – Parcel Delivery Management",
+    tag: "Full-Stack",
+    categoryLabel: "Full-Stack Development",
+    categories: ["Full-Stack", "Next.js", "React", "TypeScript", "Python"],
+    description:
+      "A logistics platform with role-based JWT access, end-to-end parcel tracking, delivery proof and an AI support chatbot.",
+    longDescription:
+      "LogiFlow (formerly SmartLogi) is a parcel delivery management system built with a FastAPI backend and a Next.js frontend. Managers, drivers and sender clients each get their own workspace, every parcel follows a strict five-step lifecycle with a full history, anyone can track a shipment by its number, and a support chatbot answers questions about it.",
+    stack: ["Next.js 16", "TypeScript", "FastAPI", "Python", "PostgreSQL", "JWT", "SQLAlchemy", "Groq LLM", "pytest"],
+    liveUrl: "https://logiflow-3w0eslg5n-2003ggs-projects.vercel.app/",
+    githubUrl: "https://github.com/MohamedOuzzat/SmartLogi",
+    featured: true,
+    color: "#f97316",
+    year: "2026",
+    role: "Full-Stack Developer",
+    image: "/images/projects/logiflow.jpg",
+    gallery: [
+      { src: "/images/projects/logiflow-dashboard.jpg", caption: "Manager dashboard" },
+      { src: "/images/projects/logiflow-parcels.jpg", caption: "Parcel list with filters" },
+      { src: "/images/projects/logiflow-tracking.jpg", caption: "Public parcel tracking" },
+    ],
+    highlights: [
+      { label: "Year", value: "2026" },
+      { label: "Roles", value: "3" },
+      { label: "Frontend", value: "Next.js 16" },
+      { label: "Backend", value: "FastAPI" },
+    ],
+    features: [
+      { title: "Role-based access", desc: "JWT authentication with separate manager, driver and client permissions." },
+      { title: "Strict parcel lifecycle", desc: "Created, collected, in stock, in transit and delivered, with no skipping or going back." },
+      { title: "Public tracking", desc: "Follow a parcel by its tracking number without an account or exposing personal data." },
+      { title: "Proof of delivery", desc: "A photo or PDF is required before a parcel can be marked as delivered." },
+      { title: "AI support chatbot", desc: "Groq-hosted LLM answers questions using only public tracking information." },
+      { title: "Manager workspace", desc: "Zones, drivers, clients, accounts and parcels with filters, search and sorting." },
+    ],
+    architecture: [
+      {
+        title: "Frontend",
+        points: ["Next.js 16 App Router & TypeScript", "JWT kept in an httpOnly cookie", "API calls proxied through Next.js", "Deployed on Vercel"],
+      },
+      {
+        title: "Backend",
+        points: ["FastAPI REST API", "Router, service and repository layers", "bcrypt password hashing", "Deployed on Render"],
+      },
+      {
+        title: "Database",
+        points: ["PostgreSQL hosted on Neon", "SQLAlchemy 2 models", "Alembic migrations"],
+      },
+    ],
+    tech: [
+      { name: "Next.js 16", use: "Public pages and role-based workspaces." },
+      { name: "FastAPI", use: "REST API, validation and authorization." },
+      { name: "PostgreSQL", use: "Relational storage for parcels, users and history." },
+      { name: "SQLAlchemy", use: "ORM and data access layer." },
+      { name: "JWT", use: "Signed tokens carrying the user's session." },
+      { name: "Groq LLM", use: "Customer support chatbot." },
+      { name: "pytest", use: "Automated tests for security, accounts and chatbot." },
+    ],
+    challenges: [
+      "Making sure each role can only reach its own data.",
+      "Giving the chatbot useful parcel context without sending personal data to the model.",
+    ],
+    solutions: [
+      "Enforced role and ownership checks in FastAPI dependencies, re-reading the account on every request.",
+      "Built the chatbot context from the public tracking view only.",
+    ],
+    process: [
+      { title: "API", desc: "Modelled parcels, zones and drivers and enforced the lifecycle rules." },
+      { title: "Security", desc: "Added JWT authentication and the three roles." },
+      { title: "AI & tests", desc: "Connected the support chatbot and covered it with pytest." },
+      { title: "Interface", desc: "Built the Next.js frontend and deployed the stack." },
+    ],
+    results: [
+      { metric: "Full-Stack", label: "Next.js + FastAPI" },
+      { metric: "3 Roles", label: "JWT access control" },
+      { metric: "AI", label: "Support chatbot" },
+    ],
+    codeSnippet: {
+      tab: "colis/router.py",
+      lang: "python",
+      lines: [
+        "# LogiFlow — public parcel tracking",
+        "@suivi_router.get('/{numero_suivi}')",
+        "def track(numero_suivi: str, service: ColisServiceDep):",
+        "    return ColisMapper.to_suivi(service.get_by_numero(numero_suivi))",
       ],
     },
   },

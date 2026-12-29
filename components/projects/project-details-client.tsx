@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -175,6 +176,34 @@ export function ProjectDetailsClient({
           ))}
         </div>
       </section>
+
+      {/* Screenshots */}
+      {project.gallery && (
+        <section className="py-14">
+          <div className="mx-auto max-w-6xl px-5 md:px-8">
+            <SectionTitle icon={<Rocket className="size-5" />} title="Screenshots" />
+            <div className="grid gap-5 md:grid-cols-3">
+              {project.gallery.map((shot, i) => (
+                <FadeUp key={shot.src} delay={i * 0.08}>
+                  <figure className="glass-card overflow-hidden rounded-xl">
+                    <a href={shot.src} target="_blank" rel="noopener noreferrer">
+                      <Image
+                        src={shot.src}
+                        alt={`${project.name}: ${shot.caption}`}
+                        width={1440}
+                        height={810}
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="h-auto w-full"
+                      />
+                    </a>
+                    <figcaption className="p-4 text-sm text-mist-400">{shot.caption}</figcaption>
+                  </figure>
+                </FadeUp>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Features */}
       <section className="py-14">
