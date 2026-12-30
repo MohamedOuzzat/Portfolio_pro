@@ -16,7 +16,7 @@ export const testimonials: Testimonial[] = [
     role: "Project Review",
     company: "CARFORFAR · C-Digital",
     initials: "CD",
-    gradient: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
+    gradient: "linear-gradient(135deg, #FFB066, #F7C8A9)",
     rating: 5,
   },
   {
@@ -26,7 +26,7 @@ export const testimonials: Testimonial[] = [
     role: "Technical Mentor",
     company: "YouCode (UM6P)",
     initials: "YC",
-    gradient: "linear-gradient(135deg, #a78bfa, #6366f1)",
+    gradient: "linear-gradient(135deg, #F7C8A9, #FFB066)",
     rating: 5,
   },
   {
@@ -36,7 +36,7 @@ export const testimonials: Testimonial[] = [
     role: "EasyColoc User",
     company: "Shared Household",
     initials: "EC",
-    gradient: "linear-gradient(135deg, #22d3ee, #8b5cf6)",
+    gradient: "linear-gradient(135deg, #F7C8A9, #FFB066)",
     rating: 4,
   },
   {
@@ -46,7 +46,7 @@ export const testimonials: Testimonial[] = [
     role: "Fellow Developer",
     company: "YouCode (UM6P)",
     initials: "FD",
-    gradient: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
+    gradient: "linear-gradient(135deg, #FFB066, #F7C8A9)",
     rating: 5,
   },
 ];

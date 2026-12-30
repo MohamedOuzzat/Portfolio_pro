@@ -61,7 +61,7 @@ export default function AboutPage() {
                   sizes="(max-width: 1024px) 100vw, 440px"
                   className="h-auto w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06060b]/75 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/75 to-transparent" />
                 <div className="absolute bottom-5 left-5 rounded-lg border border-white/15 bg-[#08080f]/80 px-3 py-1.5 font-mono text-xs text-white/85 backdrop-blur-md">
                   ./mohamed-ouzzat — Marrakech, Morocco
                 </div>
@@ -98,7 +98,7 @@ export default function AboutPage() {
                     Machine Learning, and ServiceNow platform skills.
                   </p>
                 </GlowCard>
-                <GlowCard color="rgba(34,211,238,0.2)" className="p-6">
+                <GlowCard color="rgba(247, 200, 169,0.2)" className="p-6">
                   <div className="flex size-10 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
                     <Eye className="size-5" />
                   </div>

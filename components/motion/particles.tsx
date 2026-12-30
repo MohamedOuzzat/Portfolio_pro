@@ -101,7 +101,7 @@ export function Particles({
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 115) * 0.14})`;
+            ctx.strokeStyle = `rgba(255, 176, 102, ${(1 - dist / 115) * 0.14})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
           }

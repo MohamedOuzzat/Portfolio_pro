@@ -33,7 +33,7 @@ export function ServiceNowStrip() {
                 sizes="(max-width: 1024px) 100vw, 560px"
                 className="h-auto max-h-[380px] w-full object-cover transition-transform duration-700 hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06060b]/85 via-[#06060b]/15 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/85 via-[#0A0A0A]/15 to-transparent" />
               <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-xl border border-white/15 bg-[#08080f]/80 px-3.5 py-2 backdrop-blur-md">
                 <ShieldCheck className="size-4 text-cyan-400" />
                 <span className="font-mono text-xs font-medium text-white">

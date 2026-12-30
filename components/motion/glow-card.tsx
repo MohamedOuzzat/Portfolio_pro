@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export function GlowCard({
   children,
   className,
-  color = "rgba(139, 92, 246, 0.22)",
+  color = "rgba(255, 176, 102, 0.22)",
 }: {
   children: ReactNode;
   className?: string;

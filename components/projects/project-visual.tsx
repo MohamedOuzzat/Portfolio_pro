@@ -10,7 +10,7 @@ export function ProjectVisual({
 }) {
   if (project.image) {
     return (
-      <div className={`relative overflow-hidden bg-[#06060b] ${className ?? ""}`}>
+      <div className={`relative overflow-hidden bg-[#0A0A0A] ${className ?? ""}`}>
         <Image
           src={project.image}
           alt={`${project.name} preview`}
@@ -20,7 +20,7 @@ export function ProjectVisual({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06060b]/45 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/45 via-transparent to-transparent"
         />
       </div>
     );
@@ -31,7 +31,7 @@ export function ProjectVisual({
     <div
       className={`surface-terminal relative overflow-hidden ${className ?? ""}`}
       style={{
-        background: `radial-gradient(120% 120% at 20% 0%, ${from}, transparent 62%), linear-gradient(160deg, #0d1020, #06060b)`,
+        background: `radial-gradient(120% 120% at 20% 0%, ${from}, transparent 62%), linear-gradient(160deg, #0d1020, #0A0A0A)`,
       }}
     >
       <div
@@ -65,7 +65,7 @@ export function ProjectVisual({
       </pre>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#06060b] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0A0A0A] to-transparent"
       />
     </div>
   );

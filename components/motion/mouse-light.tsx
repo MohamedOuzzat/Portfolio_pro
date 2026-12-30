@@ -18,7 +18,7 @@ export function MouseLight({
   const sx = useSpring(mx, { stiffness: 110, damping: 26 });
   const sy = useSpring(my, { stiffness: 110, damping: 26 });
 
-  const bg = useMotionTemplate`radial-gradient(640px circle at ${sx}px ${sy}px, rgba(139, 92, 246, 0.11), rgba(34, 211, 238, 0.04) 40%, transparent 70%)`;
+  const bg = useMotionTemplate`radial-gradient(640px circle at ${sx}px ${sy}px, rgba(255, 176, 102, 0.11), rgba(247, 200, 169, 0.04) 40%, transparent 70%)`;
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

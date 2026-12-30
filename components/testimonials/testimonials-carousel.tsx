@@ -73,7 +73,7 @@ export function TestimonialsCarousel() {
                   <div
                     aria-hidden
                     className="pointer-events-none absolute inset-x-0 top-0 h-px"
-                    style={{ background: "linear-gradient(90deg, transparent, #8b5cf6, #22d3ee, transparent)" }}
+                    style={{ background: "linear-gradient(90deg, transparent, #FFB066, #F7C8A9, transparent)" }}
                   />
                   <Quote className="absolute right-8 top-8 size-12 text-primary-500/15" />
                   <div className="flex gap-1">

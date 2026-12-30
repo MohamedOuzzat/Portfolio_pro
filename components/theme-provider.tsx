@@ -29,7 +29,7 @@ function applyTheme(theme: Theme) {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", theme === "light" ? "#f6f7fb" : "#06060b");
+    meta.setAttribute("content", theme === "light" ? "#f6f7fb" : "#1A1B5E");
   }
 }
 

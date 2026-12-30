@@ -105,7 +105,7 @@ export function ProjectDetailsClient({
                 <div className="mb-4 flex flex-wrap items-center gap-2.5">
                   <span
                     className="rounded-md border px-2.5 py-1 font-mono text-[11px] font-bold tracking-wider"
-                    style={{ color: project.color, borderColor: `${project.color}44`, background: `${project.color}1a` }}
+                    style={{ color: "var(--accent-2)", borderColor: `${project.color}44`, background: `${project.color}1a` }}
                   >
                     {project.categoryLabel.toUpperCase()}
                   </span>

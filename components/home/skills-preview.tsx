@@ -24,7 +24,7 @@ export function SkillsPreview() {
             <GlowCard key={cat.id} color={`${cat.color}40`} className="p-6">
               <div
                 className="flex size-11 items-center justify-center rounded-lg border"
-                style={{ color: cat.color, borderColor: `${cat.color}33`, background: `${cat.color}14` }}
+                style={{ color: "var(--accent-2)", borderColor: `${cat.color}33`, background: `${cat.color}14` }}
               >
                 <Icon className="size-5" />
               </div>

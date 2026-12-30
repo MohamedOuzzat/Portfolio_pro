@@ -39,7 +39,7 @@ export function ProjectCard({
           <span
             className="absolute bottom-3 right-3 z-10 rounded-md border px-2 py-1 font-mono text-[10px] font-semibold backdrop-blur"
             style={{
-              color: project.color,
+              color: "var(--accent-2)",
               borderColor: `${project.color}55`,
               background: "rgba(8, 8, 15, 0.85)",
             }}

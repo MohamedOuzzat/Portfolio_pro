@@ -65,21 +65,27 @@ function Logo() {
   return (
     <Link
       href="/"
-      className="group inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight"
-      aria-label="Back to home"
+      className="group inline-flex items-center gap-3 rounded-xl py-1 pr-2 font-display text-lg font-medium tracking-tight"
+      aria-label="Mohamed Ouzzat, back to home"
     >
-      <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl border border-line bg-ink-900/90 p-1 shadow-sm transition-all duration-300 group-hover:border-violet-500/50 group-hover:shadow-glow">
+      <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-[#0A0A0A] shadow-md ring-1 ring-black/10 transition-all duration-300 group-hover:border-violet-500 group-hover:shadow-glow">
         <Image
-          src="/mo-logo.png"
-          alt="Mohamed Ouzzat logo"
-          width={612}
-          height={407}
-          className="h-full w-full object-contain"
+          src="/mo-mark.png"
+          alt=""
+          width={192}
+          height={192}
+          className="size-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
           priority
         />
       </span>
-      <span className="hidden text-mist-100 sm:inline-block">
-        MO<span className="text-gradient">.</span>
+      <span className="flex flex-col leading-none">
+        <span className="text-mist-100">
+          Mohamed <span className="serif-accent">Ouzzat</span>
+          <span className="text-violet-500">.</span>
+        </span>
+        <span className="mt-1 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-mist-400 sm:block">
+          Full-Stack · AI · ServiceNow
+        </span>
       </span>
     </Link>
   );

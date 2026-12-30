@@ -114,8 +114,8 @@ export const expertisePillars = [
     id: "fullstack",
     label: "FULL_STACK",
     title: "Full-Stack Web Development",
-    color: "#8b5cf6",
-    colorCyan: "#c4b5fd",
+    color: "#FFB066",
+    colorCyan: "#FFE0C7",
     description:
       "Modern, responsive web applications combining polished React/Next.js frontends with structured Laravel REST APIs and MySQL.",
     capabilities: [
@@ -132,8 +132,8 @@ export const expertisePillars = [
     id: "ai",
     label: "AI_&_ML",
     title: "AI, Machine Learning & LLMs",
-    color: "#22d3ee",
-    colorCyan: "#22d3ee",
+    color: "#F7C8A9",
+    colorCyan: "#F7C8A9",
     description:
       "Intelligent solutions spanning Machine Learning, Computer Vision, NLP, Time-Series Forecasting, Generative AI, and Agentic AI.",
     capabilities: [
@@ -150,8 +150,8 @@ export const expertisePillars = [
     id: "servicenow",
     label: "SERVICENOW",
     title: "ServiceNow Platform & ITSM",
-    color: "#22d3ee",
-    colorCyan: "#67e8f9",
+    color: "#F7C8A9",
+    colorCyan: "#FFE0C7",
     description:
       "Certified System Administrator (CSA) trained in ITSM processes, CMDB/CSDM fundamentals, and enterprise platform configuration.",
     capabilities: [

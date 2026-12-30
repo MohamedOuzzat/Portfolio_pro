@@ -71,7 +71,7 @@ export function CertificationsClient() {
                           className="h-64 w-full object-cover md:h-full"
                         />
                       </div>
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06060b]/90 via-[#06060b]/25 to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-[#0A0A0A]/25 to-transparent" />
                       <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-lg border border-white/15 bg-[#08080f]/80 px-3 py-1.5 backdrop-blur-md">
                         <BadgeCheck className="size-4 text-cyan-400" />
                         <span className="font-mono text-xs font-semibold text-white">

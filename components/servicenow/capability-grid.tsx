@@ -39,7 +39,7 @@ export function CapabilityGrid() {
         return (
           <FadeUp key={cap.name} delay={(i % 3) * 0.06} className="h-full">
             <GlowCard
-              color="rgba(34, 211, 238, 0.2)"
+              color="rgba(247, 200, 169, 0.2)"
               className="h-full p-6 hover:border-cyan-400/40"
             >
               <div className="flex size-11 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-400 transition-transform duration-500 group-hover:rotate-3 group-hover:scale-110">

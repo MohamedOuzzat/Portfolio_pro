@@ -25,7 +25,7 @@ export function SkillCategoryCard({
             <div
               className="flex size-12 items-center justify-center rounded-xl border transition-transform duration-500 group-hover:rotate-3 group-hover:scale-110"
               style={{
-                color: category.color,
+                color: "var(--accent-2)",
                 borderColor: `${category.color}38`,
                 background: `${category.color}16`,
               }}

@@ -43,14 +43,14 @@ export const skillCategories: SkillCategory[] = [
     id: "frontend",
     title: "Frontend",
     subtitle: "Modern, responsive user interfaces",
-    color: "#8b5cf6",
+    color: "#FFB066",
     skills: [
       {
         name: "HTML5",
         level: "Core",
         pct: 92,
         icon: FileCode,
-        color: "#a78bfa",
+        color: "#F7C8A9",
         blurb: "Semantic structure, accessibility, and SEO-ready markup.",
       },
       {
@@ -58,7 +58,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 90,
         icon: Palette,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Responsive layouts, tokens, animations, and modern CSS.",
       },
       {
@@ -66,7 +66,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 88,
         icon: Braces,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "ES6+ asynchronous logic and interactive browser behavior.",
       },
       {
@@ -74,7 +74,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 84,
         icon: Braces,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Type-safe React and Next.js application architecture.",
       },
       {
@@ -82,7 +82,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 90,
         icon: Code2,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Component design, hooks, state management, and React 19.",
       },
       {
@@ -90,7 +90,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 88,
         icon: Sparkles,
-        color: "#a78bfa",
+        color: "#F7C8A9",
         blurb: "App Router, Server Components, SSR/SSG, and Next.js 16.",
       },
       {
@@ -98,7 +98,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 92,
         icon: Palette,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Utility-first design systems and responsive breakpoints.",
       },
       {
@@ -106,7 +106,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 85,
         icon: Layers,
-        color: "#c4b5fd",
+        color: "#FFE0C7",
         blurb: "Accessible Radix-based UI primitives and custom components.",
       },
     ],
@@ -115,14 +115,14 @@ export const skillCategories: SkillCategory[] = [
     id: "backend",
     title: "Backend",
     subtitle: "Structured APIs & application logic",
-    color: "#22d3ee",
+    color: "#F7C8A9",
     skills: [
       {
         name: "PHP",
         level: "Core",
         pct: 88,
         icon: FileCode,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Modern PHP 8.3 object-oriented server development.",
       },
       {
@@ -130,7 +130,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 90,
         icon: Server,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "MVC, Eloquent ORM, validation, and Laravel 13 backends.",
       },
       {
@@ -138,7 +138,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 88,
         icon: GitBranch,
-        color: "#a78bfa",
+        color: "#F7C8A9",
         blurb: "Resourceful endpoints, contracts, and frontend integration.",
       },
       {
@@ -146,7 +146,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 85,
         icon: ShieldCheck,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Laravel Sanctum, Google OAuth, sessions, and role guards.",
       },
       {
@@ -154,7 +154,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 88,
         icon: Server,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Business logic, admin workflows, and clean architecture.",
       },
     ],
@@ -163,14 +163,14 @@ export const skillCategories: SkillCategory[] = [
     id: "databases",
     title: "Databases",
     subtitle: "Relational data modeling & persistence",
-    color: "#a78bfa",
+    color: "#F7C8A9",
     skills: [
       {
         name: "MySQL",
         level: "Core",
         pct: 88,
         icon: Database,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Queries, migrations, joins, and production persistence.",
       },
       {
@@ -178,7 +178,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 84,
         icon: Table2,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Normalized relational schemas, constraints, and indexing.",
       },
     ],
@@ -187,14 +187,14 @@ export const skillCategories: SkillCategory[] = [
     id: "data-science",
     title: "Programming & Data Science",
     subtitle: "Data analysis & classical modeling",
-    color: "#22d3ee",
+    color: "#F7C8A9",
     skills: [
       {
         name: "Python",
         level: "Proficient",
         pct: 84,
         icon: Code2,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Data pipelines, ML scripting, NLP, and deep learning.",
       },
       {
@@ -202,7 +202,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 82,
         icon: Table2,
-        color: "#a78bfa",
+        color: "#F7C8A9",
         blurb: "Data cleaning, feature engineering, and tabular analysis.",
       },
       {
@@ -210,7 +210,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 78,
         icon: Cpu,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Vectorized numerical computation and array operations.",
       },
       {
@@ -218,7 +218,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 82,
         icon: BrainCircuit,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Classification, time-series modeling, and evaluation.",
       },
     ],
@@ -227,14 +227,14 @@ export const skillCategories: SkillCategory[] = [
     id: "ai",
     title: "Artificial Intelligence",
     subtitle: "ML, Deep Learning, CV, NLP & GenAI",
-    color: "#8b5cf6",
+    color: "#FFB066",
     skills: [
       {
         name: "Machine Learning",
         level: "Proficient",
         pct: 82,
         icon: BrainCircuit,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Supervised prediction models and forecasting workflows.",
       },
       {
@@ -242,7 +242,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 80,
         icon: Cpu,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Neural networks built with TensorFlow and Keras.",
       },
       {
@@ -250,7 +250,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 78,
         icon: MessageSquareText,
-        color: "#a78bfa",
+        color: "#F7C8A9",
         blurb: "Text preprocessing and multi-class classification with NLTK.",
       },
       {
@@ -258,7 +258,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 80,
         icon: Eye,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Object detection and medical X-ray image classification.",
       },
       {
@@ -266,7 +266,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 78,
         icon: Layers,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Convolutional architectures and transfer learning (MobileNetV2).",
       },
       {
@@ -274,7 +274,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 76,
         icon: Eye,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Real-time road object detection and classification.",
       },
       {
@@ -282,7 +282,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 75,
         icon: Sparkles,
-        color: "#a78bfa",
+        color: "#F7C8A9",
         blurb: "Exploring generative AI systems and intelligent applications.",
       },
       {
@@ -290,7 +290,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 75,
         icon: BrainCircuit,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Large Language Models and Agentic AI exploration.",
       },
     ],
@@ -299,14 +299,14 @@ export const skillCategories: SkillCategory[] = [
     id: "enterprise",
     title: "Enterprise Platforms",
     subtitle: "ServiceNow CSA & ITSM workflows",
-    color: "#22d3ee",
+    color: "#F7C8A9",
     skills: [
       {
         name: "ServiceNow",
         level: "Proficient",
         pct: 85,
         icon: Workflow,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Certified System Administrator (CSA) platform configuration.",
       },
       {
@@ -314,7 +314,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 84,
         icon: ShieldCheck,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Enterprise IT Service Management process fundamentals.",
       },
       {
@@ -322,7 +322,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 80,
         icon: Database,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Configuration Management Database fundamentals & CIs.",
       },
       {
@@ -330,7 +330,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 78,
         icon: Layers,
-        color: "#a78bfa",
+        color: "#F7C8A9",
         blurb: "Common Service Data Model concepts and service alignment.",
       },
       {
@@ -338,7 +338,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 84,
         icon: Settings,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Triage, categorization, assignment, and resolution workflows.",
       },
       {
@@ -346,7 +346,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Applied",
         pct: 80,
         icon: GitBranch,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Change lifecycle processes and service governance.",
       },
     ],
@@ -355,14 +355,14 @@ export const skillCategories: SkillCategory[] = [
     id: "cloud-tools",
     title: "Cloud & Tools",
     subtitle: "Cloud data workflows & developer tooling",
-    color: "#a78bfa",
+    color: "#F7C8A9",
     skills: [
       {
         name: "Microsoft Azure",
         level: "Applied",
         pct: 74,
         icon: Cloud,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Azure Data Factory pipelines for forecasting data flows.",
       },
       {
@@ -370,7 +370,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 88,
         icon: GitBranch,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Version control, branching, and collaborative workflows.",
       },
       {
@@ -378,7 +378,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Core",
         pct: 88,
         icon: Code2,
-        color: "#a78bfa",
+        color: "#F7C8A9",
         blurb: "Repositories, pull requests, and project tracking.",
       },
       {
@@ -386,7 +386,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 84,
         icon: BookOpen,
-        color: "#22d3ee",
+        color: "#F7C8A9",
         blurb: "Interactive data exploration, training, and visualization.",
       },
       {
@@ -394,7 +394,7 @@ export const skillCategories: SkillCategory[] = [
         level: "Proficient",
         pct: 82,
         icon: Sparkles,
-        color: "#8b5cf6",
+        color: "#FFB066",
         blurb: "Rapid interactive web apps for Machine Learning models.",
       },
     ],

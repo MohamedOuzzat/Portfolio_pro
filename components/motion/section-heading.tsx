@@ -28,20 +28,19 @@ export function SectionHeading({
     >
       <div
         className={cn(
-          "mb-4 flex items-center gap-2 font-mono text-xs tracking-widest text-primary-400 uppercase",
+          "eyebrow mb-5 flex items-center gap-3",
           align === "center" && "justify-center"
         )}
       >
-        <span className="h-px w-8 bg-primary-500/50" />
-        {eyebrow}
-        <span className="h-px w-8 bg-primary-500/50" />
+        <span className="h-px w-8 bg-violet-500" />
+        {eyebrow.replace(/^\/\/\s*/, "")}
       </div>
-      <h2 className="font-display text-4xl font-bold tracking-tight text-mist-100 md:text-5xl">
+      <h2 className="font-display text-4xl font-medium tracking-[-0.025em] text-mist-100 md:text-6xl">
         {title}
         {highlight && (
           <>
             {" "}
-            <span className="text-gradient">{highlight}</span>
+            <span className="serif-accent">{highlight}</span>
           </>
         )}
       </h2>

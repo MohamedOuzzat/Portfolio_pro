@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { BootSequence } from "@/components/home/boot-sequence";
 import { TechMarquee } from "@/components/home/tech-marquee";
-import { NeuralDivider } from "@/components/home/neural-divider";
 import { ExpertiseMatrix } from "@/components/home/expertise-matrix";
 import { CaseStudies } from "@/components/home/case-studies";
 import { StackArchitecture } from "@/components/home/stack-architecture";
@@ -39,7 +38,6 @@ export default function Home() {
       <BootSequence />
       <TechMarquee />
       <ExpertiseMatrix />
-      <NeuralDivider />
       <CaseStudies />
       <StackArchitecture />
       <ServiceNowStrip />

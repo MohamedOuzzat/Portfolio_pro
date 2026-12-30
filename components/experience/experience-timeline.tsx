@@ -143,7 +143,7 @@ export function ExperienceTimeline() {
           <div className="grid gap-6 md:grid-cols-3">
             {education.map((edu, i) => (
               <FadeUp key={`${edu.period}-${edu.title}`} delay={i * 0.08} className="h-full">
-                <GlowCard color="rgba(34,211,238,0.18)" className="flex h-full flex-col p-6">
+                <GlowCard color="rgba(247, 200, 169,0.18)" className="flex h-full flex-col p-6">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs font-bold text-cyan-400">
                       {edu.period}
