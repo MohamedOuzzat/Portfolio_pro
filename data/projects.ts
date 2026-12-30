@@ -443,6 +443,81 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "skyfare",
+    name: "Skyfare – Flight Price Predictor",
+    tag: "AI & ML",
+    categoryLabel: "Machine Learning / Regression",
+    categories: ["AI & ML", "Machine Learning", "Python", "Next.js", "TypeScript"],
+    description:
+      "A web app that estimates Indian domestic flight fares with a Random Forest and shows when to book.",
+    longDescription:
+      "Skyfare predicts the price of an Indian domestic flight from the route, airline, cabin, stops, schedule and booking date. A Random Forest model trained on about 300,000 fares is served by a small Python API, and a Next.js interface prices each change live, compares cabins and plots the fare against the number of days before departure.",
+    stack: ["Python", "scikit-learn", "Pandas", "Random Forest", "Next.js", "TypeScript"],
+    liveUrl: "https://skyfare-ia.vercel.app/",
+    githubUrl: "https://github.com/MohamedOuzzat/flight-price-m",
+    featured: true,
+    color: "#3b82f6",
+    year: "2026",
+    role: "Machine Learning Developer",
+    image: "/images/projects/skyfare.jpg",
+    gallery: [
+      { src: "/images/projects/skyfare-booking.jpg", caption: "Fare by days before departure" },
+      { src: "/images/projects/skyfare-business.jpg", caption: "Business class estimate and cabin comparison" },
+    ],
+    highlights: [
+      { label: "Fares", value: "300k" },
+      { label: "R² score", value: "0.985" },
+      { label: "MAE", value: "₹1,310" },
+      { label: "Model", value: "Forest" },
+    ],
+    features: [
+      { title: "Live fare estimate", desc: "The price and its typical range update as the flight details change." },
+      { title: "Booking window", desc: "A curve shows the predicted fare from 49 days to 1 day before departure." },
+      { title: "Cabin comparison", desc: "Economy and Business estimates side by side for the same trip." },
+      { title: "Input validation", desc: "The API rejects unknown values and impossible routes." },
+    ],
+    architecture: [
+      { title: "Frontend", points: ["Next.js and TypeScript", "Server routes that call the model API", "Deployed on Vercel"] },
+      { title: "API", points: ["Python standard-library HTTP server", "Predict, metadata and health endpoints"] },
+      { title: "Model", points: ["scikit-learn Random Forest", "One-hot and ordinal encoded features", "Compact variant for small hosts"] },
+    ],
+    tech: [
+      { name: "scikit-learn", use: "Model training and evaluation." },
+      { name: "Pandas", use: "Data preparation and features." },
+      { name: "Python", use: "Prediction API." },
+      { name: "Next.js", use: "Interactive web interface." },
+    ],
+    challenges: [
+      "Fitting the model on a host with limited memory.",
+      "Turning a single price prediction into advice on when to book.",
+    ],
+    solutions: [
+      "Trained a smaller forest with fewer trees and larger leaves, keeping a similar R² score.",
+      "Predicted the fare for every day of the booking window and compared it with the chosen date.",
+    ],
+    process: [
+      { title: "Explore", desc: "Analyzed the fare dataset in a notebook." },
+      { title: "Train", desc: "Compared regression models and kept the Random Forest." },
+      { title: "Serve", desc: "Built the prediction API and web interface, then deployed them." },
+    ],
+    results: [
+      { metric: "0.985", label: "R² on test data" },
+      { metric: "₹1,310", label: "Mean absolute error" },
+      { metric: "300k", label: "Fares" },
+    ],
+    codeSnippet: {
+      tab: "api/train_light.py",
+      lang: "python",
+      lines: [
+        "# Skyfare — compact Random Forest",
+        "model = RandomForestRegressor(n_estimators=40,",
+        "                              min_samples_leaf=8, max_features=0.6)",
+        "model.fit(Xtr, ytr)",
+        "r2 = r2_score(yte, model.predict(Xte))",
+      ],
+    },
+  },
+  {
     slug: "roadvision-ai",
     name: "RoadVision AI – Road Object Detection",
     tag: "Computer Vision",
